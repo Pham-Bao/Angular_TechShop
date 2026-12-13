@@ -1,10 +1,90 @@
 <nav class="navbar">
-  <div class="navbar-top">
-    <div class="navbar-left">
-      <button class="toggle-button" (click)="toggleNavbar()">
-        <i class="fa fa-bars"></i>
-      </button>
-      <ul class="navbar-menu">
+  <!-- Hàng trên: logo, tìm kiếm, giỏ hàng, tài khoản, ngôn ngữ -->
+  <div class="nav-top">
+    <a class="nav-logo" (click)="navigateToPage('home')">
+      <span class="logo-text">MINIPHONE</span>
+      <span class="logo-divider"></span>
+      <span class="logo-sub">Authorised<br>Reseller</span>
+    </a>
+
+    <div class="nav-search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input #searchInput type="text" placeholder="Bạn tìm gì..." (keyup.enter)="search(searchInput.value)">
+    </div>
+
+    <div class="nav-actions">
+      <a class="nav-action" (click)="navigateToPage('cart')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 4h3l2.4 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.76L21 7H6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.5" cy="19" r="1.4" fill="currentColor"/>
+          <circle cx="17" cy="19" r="1.4" fill="currentColor"/>
+        </svg>
+        <span>Giỏ hàng</span>
+      </a>
+
+      <a class="nav-action">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Tài khoản</span>
+      </a>
+
+      <div class="nav-langs">
+        <!-- Cờ Việt Nam -->
+        <svg class="flag" viewBox="0 0 30 20" aria-label="Tiếng Việt">
+          <rect width="30" height="20" fill="#da251d"/>
+          <polygon points="15,4 16.2,8.2 20.5,8.2 17,10.8 18.3,15 15,12.4 11.7,15 13,10.8 9.5,8.2 13.8,8.2" fill="#ffff00"/>
+        </svg>
+        <!-- Cờ Mỹ -->
+        <svg class="flag" viewBox="0 0 30 20" aria-label="English">
+          <rect width="30" height="20" fill="#fff"/>
+          <g fill="#b22234">
+            <rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/>
+            <rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/>
+            <rect y="12.3" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/>
+            <rect y="18.46" width="30" height="1.54"/>
+          </g>
+          <rect width="12" height="10.8" fill="#3c3b6e"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hàng dưới: danh mục -->
+  <div class="nav-bottom">
+    <button class="service-btn" (click)="toggleNavbar()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Dịch vụ
+    </button>
+
+    <ul class="nav-categories">
+      <li *ngFor="let category of categories" [class.active]="activeCategory === category.title">
+        <a (click)="selectCategory(category.title)">{{ category.title }}</a>
+      </li>
+      <li class="has-caret">
+        <a (click)="selectCategory('Máy lướt, Thu cũ')">
+          Máy lướt, Thu cũ
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Menu trượt "Dịch vụ" -->
+  <div class="toggle-overlay" *ngIf="isNavbarVisible" (click)="toggleNavbar()"></div>
+  <div class="toggle-menu" [class.active]="isNavbarVisible">
+    <button class="close-button" (click)="toggleNavbar()">✕</button>
+    <div class="toggle-menu-section">
+      <h3 class="toggle-menu-title">Trang</h3>
+      <ul class="toggle-menu-nav">
         <li [class.active]="activeNavItem === 'home'">
           <a (click)="navigateToPage('home')">Trang Chủ</a>
         </li>
@@ -16,52 +96,13 @@
         </li>
       </ul>
     </div>
-    <div class="navbar-right">
-      <input *ngIf="isSearchActive" type="text" class="search-input active" placeholder="Search..." [class.active]="isSearchActive">
-      <button (click)="toggleSearch()" class="icon-button search-button">
-        <img *ngIf="!isSearchActive" src="assets/icons/Search.png" alt="search" class="icon icon_search">
-        <i *ngIf="isSearchActive" class="fa fa-times"></i>
-      </button>
-      <img src="assets/icons/shop_cart.png" alt="cart" class="icon icon_cart">
-      <button class="signIn_btn">Sign In</button>
-    </div>
-  </div>
-  <div class="navbar-divider"></div>
-  <div class="navbar-bottom">
-    <div class="navbar-logo-container">
-      <!-- <img src="assets/icons/logo.png" alt="Tech Shop Logo" class="navbar-logo"> -->
-      <span class="tech-shop-title">TECH SHOP</span>
-    </div>
-
-  </div>
-
-  <div class="toggle-menu" [class.active]="isNavbarVisible">
-    <button class="close-button" (click)="toggleNavbar()">X</button>
     <div class="toggle-menu-section">
-      <h3 class="toggle-menu-title">Pages</h3>
-      <ul class="toggle-menu-nav">
-        <li [class.active]="activeNavItem === 'home'">
-          <a (click)="navigateToPage('home')">Home Page</a>
-        </li>
-        <li [class.active]="activeNavItem === 'product'">
-          <a (click)="navigateToPage('product')">Product Page</a>
-        </li>
-        <li [class.active]="activeNavItem === 'cart'">
-          <a (click)="navigateToPage('cart')">Cart Page</a>
-        </li>
-      </ul>
-    </div>
-    <div class="toggle-menu-section">
-      <h3 class="toggle-menu-title">Categories</h3>
+      <h3 class="toggle-menu-title">Danh mục</h3>
       <ul class="toggle-menu-categories">
         <li *ngFor="let category of categories" [class.active]="activeCategory === category.title">
           <a (click)="selectCategory(category.title)">{{ category.title }}</a>
         </li>
       </ul>
-    </div>
-    <div class="toggle-menu-bottom">
-      <img src="assets/icons/shop_cart.png" alt="cart" class="icon icon_cart">
-      <button class="signIn_btn">Sign In</button>
     </div>
   </div>
 </nav>

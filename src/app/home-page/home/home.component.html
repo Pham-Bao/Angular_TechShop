@@ -1,26 +1,102 @@
-<div class="container" [class.active]="isDropdownVisibleShop">
-  <div class="header-container row mt-5">
-    <div class="col-lg-6">
-      <h1 class="main-title">
-        Cửa Hàng.
-        <span class="sub-title-text"
-          >Cách tốt nhất để mua sản phẩm bạn thích.</span
-        >
-      </h1>
-    </div>
+<section class="edu-banner">
 
-    <div class="help-container col-lg-4 mt-3">
-      <img src="assets/img/avt2.png" alt="User Profile" class="profile-image" />
-      <div class="help-info">
-        <p class="help-text">Bạn cần trợ giúp mua sắm?</p>
-        <a
-          href="https://www.facebook.com/messages/t/100071906850555"
-          class="help-link"
-          >Hỏi Bảo Đậu</a
-        >
-      </div>
+  <!-- Sticker: mũ tốt nghiệp -->
+  <svg class="sticker sticker-cap" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <pattern id="dotsDark" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.1" fill="#000"/>
+      </pattern>
+    </defs>
+    <polygon points="8,38 52,18 94,36 50,58" fill="#1df2a4" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="8,38 52,18 94,36 50,58" fill="url(#dotsDark)" opacity=".55"/>
+    <path d="M26 47 L26 68 Q50 82 74 68 L74 47 L50 58 Z" fill="#1df2a4" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M26 47 L26 68 Q50 82 74 68 L74 47 L50 58 Z" fill="url(#dotsDark)" opacity=".7"/>
+    <circle cx="51" cy="37" r="4" fill="#000"/>
+    <path d="M51 37 L22 52 L22 78" fill="none" stroke="#000" stroke-width="3"/>
+    <rect x="17" y="76" width="10" height="14" rx="2" fill="#1df2a4" stroke="#000" stroke-width="3"/>
+  </svg>
+
+  <!-- Sticker: ngôi sao nổ -->
+  <svg class="sticker sticker-burst" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <pattern id="dotsBurst" width="3" height="3" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r=".9" fill="#7a0080"/>
+      </pattern>
+    </defs>
+    <polygon points="50,2 58,30 80,8 70,36 98,34 74,50 96,68 68,64 76,94 54,72 44,98 40,70 14,88 28,62 2,58 28,46 6,22 34,32 36,4 46,28"
+      fill="#ff3cf2" stroke="#ff3cf2" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="50,2 58,30 80,8 70,36 98,34 74,50 96,68 68,64 76,94 54,72 44,98 40,70 14,88 28,62 2,58 28,46 6,22 34,32 36,4 46,28"
+      fill="url(#dotsBurst)" opacity=".8"/>
+  </svg>
+
+  <div class="edu-banner-inner">
+    <h1 class="edu-title">Cửa Hàng MiniPhone</h1>
+
+    <div class="edu-right">
+      <p class="edu-tagline">
+        <span class="tag-black">Mua sắm?</span><span class="tag-cyan">Sẵn sàng.</span>
+      </p>
+      <a href="https://www.facebook.com/messages/t/100071906850555" target="_blank" rel="noopener" class="edu-link">
+        Kết Nối Với Chuyên Gia <span class="arrow">↗</span>
+      </a>
     </div>
   </div>
+
+  <!-- Đường viền núi ở đáy -->
+  <svg class="edu-ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="dotsCyan" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.2" fill="#00c8f0"/>
+      </pattern>
+    </defs>
+    <!-- lớp chấm halftone -->
+    <polygon points="0,62 180,22 210,30 300,18 430,40 500,22 540,30 620,60 720,56 840,62 940,46 1080,48 1160,36 1300,72 1440,92 1440,120 0,120"
+      fill="url(#dotsCyan)"/>
+    <!-- lớp cyan -->
+    <polygon points="0,70 180,30 215,44 300,26 430,50 500,30 540,40 620,68 720,64 840,70 940,52 1080,56 1160,44 1300,82 1440,100 1440,120 0,120"
+      fill="#00c8f0"/>
+    <!-- nền sáng -->
+    <polygon points="0,76 180,38 215,52 300,34 430,58 500,38 540,48 620,76 720,72 840,78 940,60 1080,64 1160,52 1300,90 1440,106 1440,120 0,120"
+      fill="#f5f5f7"/>
+  </svg>
+
+  <!-- Sticker: đôi mắt -->
+  <svg class="sticker sticker-eyes" viewBox="0 0 100 90" aria-hidden="true">
+    <defs>
+      <pattern id="dotsYellow" width="3" height="3" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r=".8" fill="#8a8a00"/>
+      </pattern>
+    </defs>
+    <g stroke="#000" stroke-width="2.5">
+      <ellipse cx="30" cy="44" rx="24" ry="36" transform="rotate(-12 30 44)" fill="#f2f20c"/>
+      <ellipse cx="72" cy="50" rx="22" ry="33" transform="rotate(-8 72 50)" fill="#f2f20c"/>
+    </g>
+    <ellipse cx="30" cy="44" rx="24" ry="36" transform="rotate(-12 30 44)" fill="url(#dotsYellow)" opacity=".5"/>
+    <ellipse cx="72" cy="50" rx="22" ry="33" transform="rotate(-8 72 50)" fill="url(#dotsYellow)" opacity=".5"/>
+    <circle cx="28" cy="40" r="12" fill="#000"/>
+    <circle cx="70" cy="46" r="11" fill="#000"/>
+    <circle cx="24" cy="36" r="3.5" fill="#fff"/>
+    <circle cx="66" cy="42" r="3" fill="#fff"/>
+  </svg>
+
+  <!-- Sticker: bàn tay chữ V -->
+  <svg class="sticker sticker-hand" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <pattern id="dotsOrange" width="3" height="3" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r=".9" fill="#a02800"/>
+      </pattern>
+    </defs>
+    <g transform="rotate(25 50 50)">
+      <path d="M30 90 Q18 80 20 62 L22 48 Q24 40 32 42 L36 44 L34 14 Q34 6 42 6 Q49 6 49 14 L50 38 L58 10 Q61 3 68 5 Q74 8 72 16 L62 46 Q74 50 74 64 Q74 86 54 92 Z"
+        fill="#ff5a0a" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M30 90 Q18 80 20 62 L22 48 Q24 40 32 42 L36 44 L34 14 Q34 6 42 6 Q49 6 49 14 L50 38 L58 10 Q61 3 68 5 Q74 8 72 16 L62 46 Q74 50 74 64 Q74 86 54 92 Z"
+        fill="url(#dotsOrange)" opacity=".55"/>
+      <path d="M36 44 Q46 50 56 46 M26 60 Q40 64 46 56" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+</section>
+
+<div class="container" [class.active]="isDropdownVisibleShop">
 
   <div class="products-container mt-5">
     <div class="rf-productnav-card-content" (click)="openModal('Mac')">

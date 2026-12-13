@@ -16,11 +16,16 @@ export class NavbarComponent implements OnInit {
   navItems = ['Home', 'Product', 'Cart'];
 
   // Array of categories
+  // Danh mục hiển thị trên thanh điều hướng
   categories = [
-    { title: 'iPad', image: 'assets/icons/shop_cart.png' },
-    { title: 'iPhone', image: 'assets/icons/shop_cart.png' },
-    { title: 'Head Phone', image: 'assets/icons/shop_cart.png' },
-    { title: 'Order', image: 'assets/icons/shop_cart.png' }
+    { title: 'iPhone' },
+    { title: 'iPad' },
+    { title: 'Mac' },
+    { title: 'Watch' },
+    { title: 'Phụ kiện' },
+    { title: 'Âm thanh' },
+    { title: 'Camera' },
+    { title: 'Gia dụng' }
   ];
 
   activeBgLeft = '0px';
@@ -48,6 +53,14 @@ export class NavbarComponent implements OnInit {
   selectCategory(category: string) {
     this.activeCategory = category;
     this.isNavbarVisible = false;
+    this.activeNavItem = 'product';
+    this.router.navigate(['/product-page']);
+  }
+
+  search(keyword: string) {
+    const q = keyword.trim();
+    if (!q) return;
+    this.router.navigate(['/product-page'], { queryParams: { q } });
   }
 
   navigateToPage(page: string) {

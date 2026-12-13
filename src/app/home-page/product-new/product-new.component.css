@@ -1,3 +1,100 @@
+/* ===== Hero iPhone (kiểu trang chủ Apple) ===== */
+.iphone-hero {
+    position: relative;
+    height: 692px;
+    background-color: #f5f5f7;
+    background-image: url('../../../assets/img/hero_iphone_large.jpg');
+    background-image: image-set(
+        url('../../../assets/img/hero_iphone_large.jpg') 1x,
+        url('../../../assets/img/hero_iphone_large_2x.jpg') 2x
+    );
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: auto 100%;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-copy {
+    padding-top: 52px;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.07;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #1d1d1f;
+}
+
+.hero-sub {
+    margin: 6px 0 0;
+    font-size: 28px;
+    line-height: 1.14;
+    font-weight: 400;
+    color: #1d1d1f;
+}
+
+.hero-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.hero-btn {
+    display: inline-block;
+    min-width: 28px;
+    padding: 11px 21px;
+    border-radius: 980px;
+    font-size: 17px;
+    line-height: 1.18;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid #0071e3;
+    transition: background 0.2s, color 0.2s;
+}
+
+.hero-btn.primary {
+    background: #0071e3;
+    color: #fff;
+}
+
+.hero-btn.primary:hover {
+    background: #0077ed;
+}
+
+.hero-btn.secondary {
+    background: transparent;
+    color: #0066cc;
+}
+
+.hero-btn.secondary:hover {
+    background: #0071e3;
+    color: #fff;
+}
+
+@media (max-width: 734px) {
+    .iphone-hero {
+        height: 500px;
+    }
+    .hero-copy {
+        padding-top: 40px;
+    }
+    .hero-title {
+        font-size: 40px;
+    }
+    .hero-sub {
+        font-size: 19px;
+        padding: 0 16px;
+    }
+    .hero-btn {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}
+
 .product-wrapper {
     position: relative;
 }
