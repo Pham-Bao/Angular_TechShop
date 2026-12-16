@@ -1,66 +1,56 @@
-.hero-section {
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #101010;
-}
-
-.content {
-    position: relative;
-}
-
-.media-container {
-    width: 85%;
-    max-width: 1200px;
+.titan {
+  padding: 80px var(--gutter);
+  background: #000;
 }
 
 .responsive-video {
-    width: 100%;
-    height: auto;
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
 }
 
 .image-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-    background-color:rgb(0, 0, 0); /* Khoảng cách giữa video và hình ảnh */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
 }
 
-.image-wrapper {
-    position: relative;
-    width: 50%;
-    overflow: hidden;
-    margin: 0 10px; /* Khoảng cách giữa hai ảnh */
+.image-frame {
+  position: relative;
+  height: 520px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
+/* Ảnh thu nhỏ và sáng dần khi cuộn tới */
 .metal-image {
-    width: 120%; /* Mở rộng ảnh lên 120% */
-    height: auto;
-    transition: width 1s ease, filter 1s ease; /* Hiệu ứng thu nhỏ về 100% */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+  transition: transform 1s ease;
 }
-.metal-image2 {
-    width: 120%; /* Mở rộng ảnh lên 120% */
-    height: 520px;
-    transition: width 1s ease, filter 1s ease; /* Hiệu ứng thu nhỏ về 100% */
-}
+
 .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7); /* Lớp phủ đen mờ */
-    transition: opacity 1s ease; /* Hiệu ứng sáng dần lớp phủ */
-    opacity: 1; /* Ban đầu lớp phủ đen */
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  transition: opacity 1s ease;
 }
 
-.image-wrapper.in-view .metal-image {
-    width: 100%; /* Thu nhỏ về 100% khi trong tầm nhìn */
+.in-view .metal-image { transform: none; }
+.in-view .overlay { opacity: 0; }
+
+.image-wrapper p {
+  margin: 20px 4px 0;
+  color: #a1a1a6;
+  font-size: 17px;
+  line-height: 1.5;
 }
 
-.image-wrapper.in-view .overlay {
-    opacity: 0; /* Lớp phủ mờ dần khi ảnh thu nhỏ */
+@media (max-width: 768px) {
+  .titan { padding-top: 48px; padding-bottom: 48px; }
+  .image-container { grid-template-columns: 1fr; gap: 36px; }
+  .image-frame { height: 360px; }
 }

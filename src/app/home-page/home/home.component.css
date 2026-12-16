@@ -127,36 +127,66 @@
   .sticker-hand  { width: 60px; left: 60%; }
 }
 
-/* 2*/
-  .products-container {
-    display: flex;
-    overflow-x: auto;
-    padding-bottom: 20px; /* Để tránh bị che phủ nút cuộn khi hiển thị */
-    gap: 20px;
+/* ---------- Nhãn hàng ---------- */
+.brands {
+  max-width: 1200px;
+  margin: 40px auto 20px;
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.rf-productnav-card-content {
-    padding: 18px 8px 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s;
-    text-align: center;
+.brand-card {
+  flex: 0 0 160px;
+  padding: 22px 12px 14px;
+  background: #fff;
+  border-radius: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.rf-productnav-card-content:hover {
-    transform: scale(1.05);
+.brand-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
 
-.rf-productnav-card-content img {
-    width: 100px; /* Điều chỉnh kích thước hình ảnh */
-    height: auto;
-    margin-bottom: 8px;
+.brand-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.rf-productnav-card-content p {
-    margin: 10px;
-    font-size: 14px; /* Điều chỉnh kích thước chữ */
-    font-weight: bold; /* Làm cho văn bản in đậm */
+.brand-card p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.brand-logo img { display: block; max-width: 100%; }
+.logo-apple  { height: 52px; }
+.logo-hoco   { height: 40px; }
+.logo-baseus { height: 56px; }
+.logo-anker  { width: 120px; }
+
+.wordmark {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+}
+.wordmark i { font-style: normal; }
+
+.wm-dr     { font-size: 34px; color: #111; }
+.wm-dr i   { color: #ff5a0a; }
+.wm-kingkong   { font-size: 22px; color: #111; letter-spacing: 0.02em; font-weight: 900; }
+.wm-kingkong i { color: #d4a017; }
+
+@media (max-width: 576px) {
+  .brands { justify-content: flex-start; gap: 12px; }
+  .brand-card { flex-basis: 120px; padding: 16px 8px 10px; }
 }

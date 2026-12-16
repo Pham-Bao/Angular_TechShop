@@ -16,21 +16,28 @@
     </div>
 
     <div class="nav-actions">
-      <a class="nav-action" (click)="navigateToPage('cart')">
+      <!-- Hotline -->
+      <a class="nav-action" href="tel:0944806416" aria-label="Gọi hotline 0944 806 416">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M2 4h3l2.4 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.76L21 7H6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="9.5" cy="19" r="1.4" fill="currentColor"/>
-          <circle cx="17" cy="19" r="1.4" fill="currentColor"/>
+          <path d="M6.6 3.5h2.6l1.4 4-2 1.4a11.5 11.5 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
         </svg>
-        <span>Giỏ hàng</span>
+        <span class="action-text">
+          <small>Hotline</small>
+          <strong>0944 806 416</strong>
+        </span>
       </a>
 
-      <a class="nav-action">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Zalo -->
+      <a class="nav-action" href="https://zalo.me/0944806416" target="_blank" rel="noopener" aria-label="Chat qua Zalo">
+        <svg class="zalo-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="#0068ff"/>
+          <path d="M12 5.2c-4.3 0-7.6 2.7-7.6 6.1 0 1.9 1 3.6 2.7 4.7l-.6 2.3 2.6-1.3c.9.3 1.9.4 2.9.4 4.3 0 7.6-2.7 7.6-6.1S16.3 5.2 12 5.2z" fill="#fff"/>
+          <text x="12" y="13.4" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial, sans-serif" fill="#0068ff">Zalo</text>
         </svg>
-        <span>Tài khoản</span>
+        <span class="action-text">
+          <small>Chat qua</small>
+          <strong>Zalo</strong>
+        </span>
       </a>
 
       <div class="nav-langs">
@@ -56,53 +63,10 @@
 
   <!-- Hàng dưới: danh mục -->
   <div class="nav-bottom">
-    <button class="service-btn" (click)="toggleNavbar()">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      Dịch vụ
-    </button>
-
     <ul class="nav-categories">
       <li *ngFor="let category of categories" [class.active]="activeCategory === category.title">
-        <a (click)="selectCategory(category.title)">{{ category.title }}</a>
-      </li>
-      <li class="has-caret">
-        <a (click)="selectCategory('Máy lướt, Thu cũ')">
-          Máy lướt, Thu cũ
-          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <a (click)="selectCategory(category)">{{ category.title }}</a>
       </li>
     </ul>
-  </div>
-
-  <!-- Menu trượt "Dịch vụ" -->
-  <div class="toggle-overlay" *ngIf="isNavbarVisible" (click)="toggleNavbar()"></div>
-  <div class="toggle-menu" [class.active]="isNavbarVisible">
-    <button class="close-button" (click)="toggleNavbar()">✕</button>
-    <div class="toggle-menu-section">
-      <h3 class="toggle-menu-title">Trang</h3>
-      <ul class="toggle-menu-nav">
-        <li [class.active]="activeNavItem === 'home'">
-          <a (click)="navigateToPage('home')">Trang Chủ</a>
-        </li>
-        <li [class.active]="activeNavItem === 'product'">
-          <a (click)="navigateToPage('product')">Sản phẩm</a>
-        </li>
-        <li [class.active]="activeNavItem === 'cart'">
-          <a (click)="navigateToPage('cart')">Đơn hàng</a>
-        </li>
-      </ul>
-    </div>
-    <div class="toggle-menu-section">
-      <h3 class="toggle-menu-title">Danh mục</h3>
-      <ul class="toggle-menu-categories">
-        <li *ngFor="let category of categories" [class.active]="activeCategory === category.title">
-          <a (click)="selectCategory(category.title)">{{ category.title }}</a>
-        </li>
-      </ul>
-    </div>
   </div>
 </nav>

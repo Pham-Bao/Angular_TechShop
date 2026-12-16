@@ -3,7 +3,7 @@ import { Component, ViewChild, ElementRef } from '@angular/core';
 @Component({
   selector: 'app-product',
   templateUrl: './product.component.html',
-  styleUrls: ['./product.component.css']
+  styleUrls: ['../shared-cards.css', './product.component.css']
 })
 export class ProductComponent {
   @ViewChild('productContainer') productContainer: ElementRef | undefined;

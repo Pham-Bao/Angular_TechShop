@@ -6,7 +6,7 @@ import { CartItem, CartService } from '../cart.service';
 @Component({
   selector: 'app-order-page',
   templateUrl: './order-page.component.html',
-  styleUrls: ['./order-page.component.css']
+  styleUrls: ['../checkout-shared.css', './order-page.component.css']
 })
 export class OrderPageComponent implements OnInit {
   dropdownOpen = false;
@@ -43,6 +43,7 @@ export class OrderPageComponent implements OnInit {
   }
 
   addNewAddress() {
+    this.dropdownOpen = false;
     this.showForm = true;
   }
 

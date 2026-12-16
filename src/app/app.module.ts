@@ -1,4 +1,6 @@
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeVi from '@angular/common/locales/vi';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // Import BrowserAnimationsModule
 
@@ -40,12 +42,21 @@ import { OverviewProductComponent } from './product-detail/overview-product/over
 import { TitanComponent } from './product-detail/titan/titan.component';
 import { BuyProductComponent } from './buy-product/buy-product.component';
 import { ProductOptionComponent } from './buy-product/product-option/product-option.component';
+import { CustomerAppreciationComponent } from './customer-appreciation/customer-appreciation.component';
+import { ServicesPageComponent } from './services-page/services-page.component';
+import { PhotoDeckComponent } from './customer-appreciation/photo-deck/photo-deck.component';
 import { ProductNotificationModalComponent } from './modal/components/product-notification-modal/product-notification-modal.component';
 
 
 
+// Định dạng số, giá tiền kiểu Việt Nam: 22.999.000
+registerLocaleData(localeVi);
+
 @NgModule({
   declarations: [
+    CustomerAppreciationComponent,
+    PhotoDeckComponent,
+    ServicesPageComponent,
     AppComponent,
     NavbarComponent,
     HomeComponent,
@@ -88,7 +99,7 @@ import { ProductNotificationModalComponent } from './modal/components/product-no
     BrowserModule,
     AppRoutingModule,
   ],
-  providers: [],
+  providers: [{ provide: LOCALE_ID, useValue: 'vi' }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

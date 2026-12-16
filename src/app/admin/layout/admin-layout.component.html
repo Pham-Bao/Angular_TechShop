@@ -1,0 +1,40 @@
+<div class="admin-shell">
+  <aside class="sidebar" [class.open]="menuOpen">
+    <a class="brand" routerLink="/admin/dashboard">
+      <span class="brand-logo">M</span>
+      <span>MiniPhone <small>Admin</small></span>
+    </a>
+
+    <nav>
+      <a *ngFor="let item of menu"
+         [routerLink]="['/admin', item.path]"
+         routerLinkActive="active"
+         class="nav-item">
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+        <span *ngIf="item.path === 'inquiries' && pendingInquiries > 0" class="nav-badge">{{ pendingInquiries }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a href="/home-page" target="_blank" class="nav-item">
+        <span class="nav-icon">🌐</span><span class="nav-label">Xem website</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="backdrop" *ngIf="menuOpen" (click)="menuOpen = false"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-sm btn-light menu-toggle" (click)="menuOpen = !menuOpen">☰</button>
+      <div class="flex-grow-1"></div>
+      <span class="muted me-3">Xin chào, <b>{{ auth.username }}</b></span>
+      <button class="btn btn-sm btn-outline-secondary" (click)="logout()">Đăng xuất</button>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

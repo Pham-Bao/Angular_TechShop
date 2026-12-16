@@ -13,7 +13,7 @@
 
 .product-navigation-container.visible {
   top: 0; /* Khi hiển thị, đặt vị trí lên trên cùng */
-  opacity: 5; /* Đặt độ trong suốt thành hoàn toàn hiển thị */
+  opacity: 1; /* Đặt độ trong suốt thành hoàn toàn hiển thị */
 }
   .product-title h5 {
     font-weight: bold;
@@ -59,8 +59,8 @@
     border-radius: 50px;
     text-align: center;
     text-decoration: none;
-    font-size: 0.7rem; /* Giảm kích thước font nếu cần */
-    height: 32px;
+    font-size: 14px;
+    padding: 5px 16px;
 
   }
   
@@ -73,3 +73,11 @@
     outline: none;
     box-shadow: none;
   }
+
+.nav { align-items: center; flex-wrap: nowrap; }
+.nav .btn-mua { margin-right: 0; cursor: pointer; }
+
+/* Điện thoại: chỉ giữ tên máy và nút Mua */
+@media (max-width: 768px) {
+  .nav .nav-link:not(.btn-mua) { display: none; }
+}

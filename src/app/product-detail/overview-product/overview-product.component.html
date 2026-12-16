@@ -3,7 +3,7 @@
     
     <div class="image-section">
       <div class="image-container">
-        <img #productImage [src]="currentImage" alt="Product Image">
+        <img #productImage [src]="currentImage" [alt]="currentProductName">
       </div>
       <p class="product-description">{{currentProductName}}</p> <!-- Hiển thị tên sản phẩm hiện tại -->
     <div class="container-color ">
@@ -17,21 +17,14 @@
     </div>
     </div>
   </div>
-  <div class="container-btn">
-    <button class="custom-button" [class.expanded]="isExpanded" (click)="toggleExpand()">
+  <div class="chip-section">
+    <div class="metal-container" (mouseenter)="triggerShine()" (click)="triggerShine()">
+      <img src="assets/imgOverView/chipA17Pro.jpg" alt="Chip A17 Pro" class="metal-image" />
+      <div class="shine" *ngIf="isShining"></div>
+    </div>
+    <button class="custom-button" [class.expanded]="isExpanded" (click)="toggleExpand()" aria-label="Tìm hiểu thêm về A17 Pro">
       <div class="ripple" *ngIf="isRippleActive"></div>
       <span *ngIf="isExpanded" class="content">Tìm hiểu thêm về A17 Pro</span>
       <span class="icon">+</span>
     </button>
   </div>
-  
-  
-  
-  
-  <div class="metal-container">
-    <img src="assets/imgOverView/chipA17Pro.jpg" alt="Tấm kim loại" class="metal-image" />
-    <div class="shine" *ngIf="isShining"></div>
-  </div>
-  
-
-  <button (click)="triggerShine()">Bắt đầu hiệu ứng</button>

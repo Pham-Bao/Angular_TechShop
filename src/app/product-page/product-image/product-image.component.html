@@ -1,12 +1,12 @@
 <div class="product-display">
   <div class="image-section">
     <div class="navigation-buttons">
-      <button (click)="previousImage()" class="scroll-btn left-btn">&#10094;</button>
-      <button (click)="nextImage()" class="scroll-btn right-btn"> &#10095;</button>
+      <button (click)="previousImage()" aria-label="Ảnh trước" class="scroll-btn left-btn">&#10094;</button>
+      <button (click)="nextImage()" aria-label="Ảnh sau" class="scroll-btn right-btn"> &#10095;</button>
     </div>
    
     <div class="image-container">
-      <img [src]="currentImage" alt="Product Image">
+      <img [src]="currentImage" [alt]="productName">
     </div>
     <div class="indicators">
       <button *ngFor="let image of images[currentColor]; let i = index"
@@ -17,23 +17,21 @@
   <div class="description-section">
     <h2>{{ productName }}</h2>
     <p>{{ productDescription }}</p>
-    <div class="view-more">View more</div>
     <div class="storage-options">
       <span [class.selected]="selectedStorage === '128GB'" (click)="selectStorage('128GB')">128GB</span>
       <span [class.selected]="selectedStorage === '512GB'" (click)="selectStorage('512GB')">512GB</span>
-      <span [class.selected]="selectedStorage === '1T'" (click)="selectStorage('1T')">1T</span>
+      <span [class.selected]="selectedStorage === '1T'" (click)="selectStorage('1T')">1TB</span>
 
     </div>
-    <div class="container-color mx-3">
+    <div class="container-color">
     <div class="color-options">
       <button *ngFor="let color of colors" 
               [ngClass]="getColorClass(color)"
               (click)="selectColor(color)"></button>
     </div>
   </div>
-    <div class="action-buttons mt-3">
-      <button class="buy-now">Buy now - 1000$</button>
-      <button class="add-to-cart">Add to cart</button>
+    <div class="action-buttons">
+      <a class="buy-now" routerLink="/buy-product">Mua ngay</a>
     </div>
   </div>
 </div>

@@ -3,7 +3,7 @@ import { Component, ViewChild, ElementRef } from '@angular/core';
 @Component({
   selector: 'app-learn-iphone',
   templateUrl: './learn-iphone.component.html',
-  styleUrls: ['./learn-iphone.component.css']
+  styleUrls: ['../../home-page/shared-cards.css', './learn-iphone.component.css']
 })
 export class LearnIphoneComponent {
   @ViewChild('productContainer') productContainer: ElementRef | undefined;

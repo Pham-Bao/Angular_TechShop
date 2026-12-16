@@ -1,37 +1,38 @@
 .product-icons {
-    width: 70%;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    margin: 0 auto; /* Căn giữa container */
-  }
-  
-  
-  .icon-item {
-    text-align: center;
-    margin: 10px;
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-  .icon-item:hover {
-  transform: scale(1.05);
+  display: flex;
+  justify-content: safe center;
+  gap: 12px;
+  padding: 20px var(--gutter) 16px;
+  background: #fff;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-  .icon-item img {
-    display: block;
-    margin: 0 auto 2px;
-    width: 48px; /* Điều chỉnh kích thước theo ý muốn */
-  }
-  
-  .icon-item p {
-    margin: 0;
-  }
-  
-  .icon-item a {
-    color: orange;
-    text-decoration: none;
-  }
-  
-  .icon-item a:hover {
-    text-decoration: underline;
-  }
-  
+
+.product-icons::-webkit-scrollbar { display: none; }
+
+.icon-item {
+  flex: 0 0 92px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.icon-item:hover { opacity: 0.65; }
+
+.icon-item img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin: 0 auto 6px;
+}
+
+.icon-item p { margin: 0; }
+
+.icon-item a {
+  color: #b64400;
+  font-size: 12px;
+  text-decoration: none;
+}

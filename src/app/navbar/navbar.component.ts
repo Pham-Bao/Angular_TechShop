@@ -1,13 +1,14 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subscription, filter } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnInit {
-  isNavbarVisible = false;
+export class NavbarComponent implements OnInit, OnDestroy {
+  private routerSub?: Subscription;
   active = false;
   isSearchActive = false;
   activeCategory: string | null = null;
@@ -15,17 +16,14 @@ export class NavbarComponent implements OnInit {
 
   navItems = ['Home', 'Product', 'Cart'];
 
-  // Array of categories
   // Danh mục hiển thị trên thanh điều hướng
-  categories = [
-    { title: 'iPhone' },
-    { title: 'iPad' },
-    { title: 'Mac' },
-    { title: 'Watch' },
-    { title: 'Phụ kiện' },
-    { title: 'Âm thanh' },
-    { title: 'Camera' },
-    { title: 'Gia dụng' }
+  categories: { title: string; route: string }[] = [
+    { title: 'Trang chủ', route: '/home-page' },
+    { title: 'iPhone', route: '/product-page' },
+    { title: 'Phụ kiện', route: '/product-page' },
+    { title: 'Dịch vụ', route: '/dich-vu' },
+    { title: 'Khách hàng', route: '/chi-an-khach-hang' },
+    { title: 'Về shop', route: '/home-page' }
   ];
 
   activeBgLeft = '0px';
@@ -35,6 +33,24 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit() {
     this.updateActiveBg();
+    this.syncActiveWithUrl(this.router.url);
+    // Đánh dấu mục đang chọn theo trang hiện tại (kể cả lần load đầu)
+    this.routerSub = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(e => this.syncActiveWithUrl(e.urlAfterRedirects));
+  }
+
+  ngOnDestroy() {
+    this.routerSub?.unsubscribe();
+  }
+
+  private syncActiveWithUrl(url: string) {
+    const path = url.split(/[?#]/)[0];
+    // Giữ mục vừa bấm nếu nó dẫn đúng tới trang này (vd: "Phụ kiện" và "iPhone" chung một trang)
+    const current = this.categories.find(c => c.title === this.activeCategory);
+    if (current?.route === path) return;
+    const match = this.categories.find(c => c.route === path);
+    this.activeCategory = match ? match.title : null;
   }
 
   // Get category titles
@@ -42,19 +58,14 @@ export class NavbarComponent implements OnInit {
     return this.categories.map(category => category.title);
   }
 
-  toggleNavbar() {
-    this.isNavbarVisible = !this.isNavbarVisible;
-  }
-
   toggleSearch() {
     this.isSearchActive = !this.isSearchActive;
   }
 
-  selectCategory(category: string) {
-    this.activeCategory = category;
-    this.isNavbarVisible = false;
-    this.activeNavItem = 'product';
-    this.router.navigate(['/product-page']);
+  selectCategory(category: { title: string; route: string }) {
+    this.activeCategory = category.title;
+    this.activeNavItem = category.route === '/home-page' ? 'home' : category.route === '/product-page' ? 'product' : null;
+    this.router.navigate([category.route]);
   }
 
   search(keyword: string) {
@@ -77,7 +88,6 @@ export class NavbarComponent implements OnInit {
         break;
     }
     this.updateActiveBg();
-    this.isNavbarVisible = false;
   }
 
   updateActiveBg() {

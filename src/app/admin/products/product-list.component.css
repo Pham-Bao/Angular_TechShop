@@ -1,0 +1,23 @@
+.nav-tabs .nav-link { color: #3a3a3c; font-weight: 600; font-size: 14px; }
+.nav-tabs .nav-link.active { color: #0071e3; }
+
+.type-tag {
+  margin-left: 6px; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+  background: #f5f5f7; color: #3a3a3c;
+}
+.type-phone { background: #e5efff; color: #0058b0; }
+.type-accessory { background: #f3e8ff; color: #7a3db8; }
+.type-service { background: #e3f6e8; color: #1a7f37; }
+
+.detail { font-size: 13px; }
+
+.stepper {
+  display: inline-flex; align-items: center; border: 1px solid #d2d2d7; border-radius: 8px; overflow: hidden;
+}
+.stepper button {
+  border: 0; background: #f5f5f7; width: 26px; height: 28px; font-weight: 700; color: #3a3a3c;
+}
+.stepper button:disabled { color: #c7c7cc; }
+.stepper span { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper.low { border-color: #ff9f0a; }
+.stepper.low span { color: #b25000; }

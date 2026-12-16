@@ -1,0 +1,84 @@
+<section class="intro">
+  <div>
+    <p class="eyebrow">Khách hàng MiniPhone</p>
+    <h1>Cảm ơn bạn đã <span>tin chọn</span> MiniPhone.</h1>
+    <p class="lead">
+      Ảnh chụp thật trong những lần giao máy, hỗ trợ và gặp gỡ khách hàng.
+      Bấm biểu tượng tim để lưu ảnh bạn thích.
+    </p>
+  </div>
+  <app-photo-deck [images]="featuredImages" (pick)="open(featured[$event])"></app-photo-deck>
+</section>
+
+<div class="tab-bar">
+  <div class="tabs" #tabs>
+    <span class="pill" #pill></span>
+    <button type="button" [class.active]="tab === 'all'" [attr.aria-pressed]="tab === 'all'" (click)="selectTab('all')">
+      Tất cả <small>{{ total }}</small>
+    </button>
+    <button type="button" [class.active]="tab === 'saved'" [attr.aria-pressed]="tab === 'saved'" (click)="selectTab('saved')">
+      <svg class="tab-heart" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="heart" /></svg>
+      Đã lưu <small>{{ saved.size }}</small>
+    </button>
+    <button type="button" *ngFor="let g of groups" [class.active]="tab === g.key" [attr.aria-pressed]="tab === g.key" (click)="selectTab(g.key)">
+      {{ g.label }}
+    </button>
+  </div>
+</div>
+
+<section class="gallery" #gallery>
+  <div class="empty" *ngIf="!photos.length">
+    <b>Bạn chưa lưu ảnh nào</b>
+    <span>Bấm biểu tượng tim trên ảnh để lưu lại đây.</span>
+  </div>
+
+  <div class="masonry">
+    <div class="photo" *ngFor="let p of photos; trackBy: trackById">
+      <button type="button" class="photo-open" [attr.aria-label]="'Xem ảnh lớn: ' + groupLabel(p)" (click)="open(p)">
+        <img loading="lazy" decoding="async" [attr.width]="p.w" [attr.height]="p.h"
+          [src]="'assets/img/customers/thumb/' + p.id + '.webp'" alt="" />
+      </button>
+      <button type="button" class="save" [class.on]="saved.has(p.id)" [attr.aria-pressed]="saved.has(p.id)"
+        aria-label="Lưu ảnh" (click)="toggleSave(p)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="heart" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Xem ảnh lớn -->
+<dialog #viewer class="viewer" aria-label="Xem ảnh khách hàng" (close)="current = null">
+  <div class="viewer-body" *ngIf="current as p">
+    <button type="button" class="round close" aria-label="Đóng" (click)="close()">✕</button>
+
+    <div class="stage">
+      <div class="frame" (touchstart)="touchX = $event.changedTouches[0].clientX" (touchend)="onSwipe($event)">
+        <img #large [src]="'assets/img/customers/full/' + p.id + '.webp'" [alt]="'Ảnh khách hàng MiniPhone – ' + groupLabel(p)" />
+        <ng-container *ngIf="viewerCount > 1">
+          <button type="button" class="arrow prev" aria-label="Ảnh trước" (click)="step(-1)">‹</button>
+          <button type="button" class="arrow next" aria-label="Ảnh sau" (click)="step(1)">›</button>
+        </ng-container>
+      </div>
+
+      <aside class="info">
+        <p class="eyebrow">{{ position }} / {{ viewerCount }}</p>
+        <h2>{{ groupLabel(p) }}</h2>
+        <p>Bạn cũng đang tìm iPhone? Nhắn MiniPhone để được tư vấn máy phù hợp.</p>
+        <div class="cta">
+          <a class="btn-main" href="https://zalo.me/0944806416" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
+          <a class="btn-line" href="tel:0944806416">Gọi 0944 806 416</a>
+          <button type="button" class="btn-line" [attr.aria-pressed]="saved.has(p.id)" (click)="toggleSave(p)">
+            {{ saved.has(p.id) ? 'Bỏ lưu ảnh' : 'Lưu ảnh' }}
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <h3>Ảnh cùng nhóm</h3>
+    <div class="related">
+      <button type="button" *ngFor="let r of related; trackBy: trackById" aria-label="Xem ảnh này" (click)="openRelated(r)">
+        <img loading="lazy" [src]="'assets/img/customers/thumb/' + r.id + '.webp'" alt="" />
+      </button>
+    </div>
+  </div>
+</dialog>

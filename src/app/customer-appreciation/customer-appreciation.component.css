@@ -1,0 +1,215 @@
+:host {
+  --warm: #ff8a3d;
+  display: block;
+  color: var(--text);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:host button:focus-visible, :host a:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+/* ---------- Phần đầu: nền đen nối liền với navbar ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+  padding: 56px var(--gutter) 48px;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+.eyebrow { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--text-soft); }
+.intro .eyebrow { color: #a1a1a6; }
+
+.intro h1 {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 5.2vw, 70px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.intro h1 span { color: var(--warm); white-space: nowrap; }
+.lead { max-width: 500px; text-wrap: balance; margin: 0; font-size: 18px; font-weight: 400; line-height: 1.6; color: #a1a1a6; }
+
+/* ---------- Thanh nhóm ảnh ---------- */
+.tab-bar { position: sticky; top: 0; z-index: 90; background: #000; }
+
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: 0 var(--gutter);
+  padding: 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.pill {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  height: 40px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.tabs button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #a1a1a6;
+  transition: color 0.25s;
+}
+
+.tabs button:hover { color: #fff; }
+.tabs button.active { color: #000; }
+.tabs button:focus-visible { outline-offset: -3px; }
+.tabs small { font-size: 13px; font-weight: 500; }
+.tab-heart { width: 16px; height: 16px; fill: #ff375f; }
+
+/* ---------- Lưới ảnh ---------- */
+.gallery { min-height: 60vh; padding: 24px var(--gutter) 72px; }
+.masonry { columns: 2; column-gap: 14px; }
+@media (min-width: 788px) { .masonry { columns: 3; } }
+@media (min-width: 1040px) { .masonry { columns: 4; } }
+
+.photo {
+  position: relative;
+  margin-bottom: 14px;
+  break-inside: avoid;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e3e3e8;
+  animation: photo-in 0.5s ease-out both;
+}
+
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+.photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.photo-open:focus-visible { outline-offset: -3px; }
+.photo-open img { display: block; width: 100%; height: auto; transition: transform 0.5s; }
+.photo:hover img { transform: scale(1.03); }
+
+.save {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.save svg { width: 17px; height: 17px; fill: #fff; }
+.save.on { background: #fff; }
+.save.on svg { fill: #ff375f; }
+
+.empty { padding: 64px 20px; text-align: center; }
+.empty b { display: block; font-size: 20px; }
+.empty span { color: var(--text-soft); }
+
+/* ---------- Xem ảnh lớn ---------- */
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #f5f5f7;
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.viewer-body { max-width: 1200px; margin: 0 auto; padding: 16px 20px 56px; }
+
+.round { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+.close { display: block; margin: 0 0 12px auto; }
+
+.stage { display: grid; gap: 20px; }
+@media (min-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr) 340px; } }
+
+.frame { position: relative; height: 76vh; border-radius: var(--radius); overflow: hidden; background: #e3e3e8; }
+.frame img { width: 100%; height: 100%; object-fit: contain; }
+
+.arrow {
+  position: absolute;
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+}
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.info { padding: 28px; border-radius: var(--radius); background: #fff; }
+.info h2 { margin: 0 0 10px; font-size: 26px; font-weight: 700; }
+.info p:not(.eyebrow) { color: var(--text-soft); }
+.cta { display: grid; gap: 10px; margin-top: 24px; }
+
+.btn-main, .btn-line {
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-main { border-color: #000; background: #000; color: #fff; }
+.btn-main:hover { background: #333; }
+.btn-line:hover { border-color: var(--text); }
+
+.viewer h3 { margin: 36px 0 14px; font-size: 20px; font-weight: 700; }
+.related { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.related button { padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #e3e3e8; aspect-ratio: 3 / 4; }
+.related img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 32px; padding-bottom: 32px; }
+}
+
+@media (max-width: 700px) {
+  .lead { font-size: 16px; }
+  .masonry { column-gap: 10px; }
+  .photo { margin-bottom: 10px; }
+  .frame { height: auto; }
+  .frame img { height: auto; max-height: 72vh; }
+  .related { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo { animation: none; }
+  .pill, .photo-open img { transition: none; }
+  .photo:hover img { transform: none; }
+}

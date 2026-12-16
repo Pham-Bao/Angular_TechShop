@@ -1,0 +1,134 @@
+/* Dùng chung cho các khối thẻ: product-new, product, support, specialty-stores, learn-iphone */
+.section {
+  padding-top: 72px;
+}
+
+.main-title {
+  margin: 0 0 24px;
+  padding: 0 var(--gutter);
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.sub-title-text {
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+/* Dải thẻ cuộn ngang, thẻ đầu thẳng lề với tiêu đề */
+.product-wrapper {
+  position: relative;
+}
+
+.product-container {
+  display: flex;
+  gap: 20px;
+  padding: 6px var(--gutter) 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.product-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lưới 2 thẻ chia đều chiều rộng */
+.product-container.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.product-card,
+.product-black-card {
+  flex: 0 0 400px;
+  height: 500px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background-color: #fff;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  color: var(--text);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.product-black-card {
+  background-color: #000;
+  color: #fff;
+}
+
+.product-card:hover,
+.product-black-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.text-container h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.text-container h2 {
+  margin: 8px 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.text-container p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(60, 60, 64, 0.75);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.left-btn { left: 20px; }
+.right-btn { right: 20px; }
+
+.scroll-btn:hover { background: rgba(30, 30, 32, 0.9); }
+
+.product-wrapper:hover .scroll-btn,
+.scroll-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Màn hình cảm ứng: vuốt để cuộn, không cần nút */
+@media (hover: none) {
+  .scroll-btn { display: none; }
+}
+
+@media (max-width: 768px) {
+  .section { padding-top: 48px; }
+  .main-title { font-size: 24px; margin-bottom: 16px; }
+  .product-container { gap: 14px; }
+  .product-container.two-up { grid-template-columns: 1fr; }
+  .product-card,
+  .product-black-card {
+    flex-basis: min(300px, 80vw);
+    height: 440px;
+    padding: 24px;
+  }
+  .text-container h2 { font-size: 20px; }
+}

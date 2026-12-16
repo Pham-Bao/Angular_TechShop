@@ -1,0 +1,66 @@
+<section class="intro">
+  <div>
+    <h1 class="eyebrow">Dịch vụ tại MiniPhone</h1>
+    <!-- Các nội dung xếp chồng một chỗ để banner không giật khi đổi ảnh -->
+    <div class="slides" aria-live="polite">
+      <div class="slide" *ngFor="let g of groups; let i = index" [class.on]="i === slide">
+        <p class="headline">{{ g.headline[0] }} <span>{{ g.headline[1] }}</span></p>
+        <p class="lead">{{ g.summary }}</p>
+        <button type="button" (click)="showDetail(g.key, i)">Xem {{ g.items.length }} dịch vụ</button>
+      </div>
+    </div>
+  </div>
+  <app-photo-deck #deck [images]="slideImages" cardLabel="Xem dịch vụ tiếp theo"
+    (pick)="deck.next()" (topChange)="slide = $event"></app-photo-deck>
+</section>
+
+<section class="block">
+  <h2>Bạn đang cần gì?</h2>
+  <div class="cards">
+    <article class="card-item" *ngFor="let g of groups; let i = index">
+      <img [src]="'assets/img/services/' + g.key + '.webp'" alt="" loading="lazy" />
+      <div class="card-text">
+        <h3>{{ g.title }}</h3>
+        <p>{{ g.summary }}</p>
+        <button type="button" (click)="showDetail(g.key, i)">Xem {{ g.items.length }} dịch vụ</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block details">
+  <h2>Chi tiết dịch vụ</h2>
+  <div class="rows">
+    <div class="row-item" #row *ngFor="let g of groups" [class.open]="openKey === g.key">
+      <h3>
+        <button type="button" [attr.aria-expanded]="openKey === g.key" [attr.aria-controls]="'dv-' + g.key" (click)="toggle(g.key)">
+          {{ g.title }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" /><path class="v" d="M12 4v16" /></svg>
+        </button>
+      </h3>
+      <div class="panel" [id]="'dv-' + g.key">
+        <dl>
+          <div *ngFor="let s of g.items">
+            <dt>{{ s.name }}</dt>
+            <dd>{{ s.text }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <h2>Mua xong vẫn có người lo</h2>
+  <dl>
+    <div *ngFor="let p of promises">
+      <dt>{{ p.name }}</dt>
+      <dd>{{ p.text }}</dd>
+    </div>
+  </dl>
+  <div class="cta">
+    <p>Chưa biết máy mình cần làm gì? Nhắn MiniPhone, shop xem giúp.</p>
+    <a class="btn-main" href="https://zalo.me/0944806416" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
+    <a class="btn-line" href="tel:0944806416">Gọi 0944 806 416</a>
+  </div>
+</section>

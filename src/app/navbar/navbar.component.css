@@ -106,6 +106,24 @@
 .nav-action svg {
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
+}
+
+.action-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.action-text small {
+  font-size: 11px;
+  color: #a1a1a6;
+}
+
+.action-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .nav-langs {
@@ -131,35 +149,11 @@
   gap: 16px;
 }
 
-.service-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 16px;
-  background: #2a2a2a;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.2s;
-}
-
-.service-btn:hover {
-  background: #3a3a3a;
-}
-
-.service-btn svg {
-  width: 22px;
-  height: 22px;
-}
-
 .nav-categories {
   flex: 1;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 8px;
   align-items: center;
   list-style: none;
   margin: 0;
@@ -188,82 +182,6 @@
   background: #2a2a2a;
 }
 
-.caret {
-  width: 18px;
-  height: 18px;
-}
-
-/* ---------- Menu trượt "Dịch vụ" ---------- */
-.toggle-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 999;
-}
-
-.toggle-menu {
-  position: fixed;
-  top: 0;
-  left: -320px;
-  width: 300px;
-  height: 100%;
-  background: #111;
-  color: #fff;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
-  z-index: 1000;
-  transition: left 0.3s ease;
-  overflow-y: auto;
-}
-
-.toggle-menu.active {
-  left: 0;
-}
-
-.toggle-menu-section {
-  padding: 20px;
-}
-
-.toggle-menu-title {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #888;
-  margin: 24px 0 10px;
-}
-
-.toggle-menu-nav,
-.toggle-menu-categories {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.toggle-menu-nav li a,
-.toggle-menu-categories li a {
-  display: block;
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-.toggle-menu-nav li a:hover,
-.toggle-menu-categories li a:hover,
-.toggle-menu-nav li.active a,
-.toggle-menu-categories li.active a {
-  background: #2a2a2a;
-}
-
-.close-button {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 992px) {
@@ -294,9 +212,5 @@
   .nav-categories li a {
     font-size: 14px;
     padding: 8px 10px;
-  }
-  .service-btn {
-    font-size: 14px;
-    padding: 0 12px;
   }
 }

@@ -1,0 +1,144 @@
+<div class="page-head">
+  <div>
+    <h1>Sản phẩm</h1>
+    <p>
+      {{ countOf('phone') }} iPhone · {{ countOf('accessory') }} hàng hoá · {{ countOf('service') }} dịch vụ
+      <span *ngIf="lowStockCount" class="text-danger fw-semibold"> · {{ lowStockCount }} mặt hàng sắp hết</span>
+    </p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" routerLink="/admin/products/new" [queryParams]="{ type: 'phone' }">+ iPhone</a>
+    <a class="btn btn-outline-primary" routerLink="/admin/products/new" [queryParams]="{ type: 'accessory' }">+ Hàng hoá</a>
+    <a class="btn btn-outline-primary" routerLink="/admin/products/new" [queryParams]="{ type: 'service' }">+ Dịch vụ</a>
+  </div>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item" *ngFor="let t of tabs">
+    <a class="nav-link" href="javascript:void(0)" [class.active]="tab === t.key" (click)="setTab(t.key)">
+      {{ t.label }} <span class="badge bg-light text-dark border ms-1">{{ countOf(t.key) }}</span>
+    </a>
+  </li>
+</ul>
+
+<div class="card-box mb-3">
+  <div class="row g-2">
+    <div class="col-md">
+      <input class="form-control" placeholder="Tìm theo mã, tên, màu, IMEI..." [(ngModel)]="keyword" name="keyword">
+    </div>
+    <div class="col-6 col-md-3" *ngIf="tab !== 'service'">
+      <select class="form-select" [(ngModel)]="phoneModelId" name="phoneModelId">
+        <option value="">{{ tab === 'accessory' ? 'Tương thích: tất cả đời' : 'Tất cả đời máy' }}</option>
+        <option *ngFor="let m of models" [ngValue]="m.id">{{ m.name }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2" *ngIf="tab === 'phone'">
+      <select class="form-select" [(ngModel)]="phoneCondition" name="phoneCondition">
+        <option value="">Mới & cũ</option>
+        <option value="new">Máy mới</option>
+        <option value="used">Máy cũ</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <select class="form-select" [(ngModel)]="status" name="status">
+        <option value="">Mọi trạng thái</option>
+        <option *ngFor="let s of statusLabels | keyvalue" [value]="s.key">{{ s.value }}</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="card-box p-0">
+  <div class="table-responsive">
+    <table class="table table-admin table-hover">
+      <thead>
+        <tr>
+          <th class="ps-3"></th>
+          <th>Sản phẩm</th>
+          <th>Chi tiết</th>
+          <th class="text-end">Giá bán</th>
+          <th class="text-end">Giá nhập</th>
+          <th class="text-center">Tồn kho</th>
+          <th class="text-center">Hỏi</th>
+          <th class="text-center">★</th>
+          <th>Trạng thái</th>
+          <th class="text-end pe-3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filtered">
+          <td class="ps-3" style="width:60px">
+            <img *ngIf="p.images[0]; else noImg" [src]="p.images[0]" class="thumb" alt="">
+            <ng-template #noImg><span class="thumb thumb-empty">{{ p.type === 'service' ? 'DV' : 'No img' }}</span></ng-template>
+          </td>
+          <td>
+            <a [routerLink]="['/admin/products', p.id]" class="text-decoration-none text-dark fw-semibold">
+              {{ p.name }} {{ p.storage ?? '' }}
+            </a>
+            <div class="muted">
+              <span class="mono">{{ p.code }}</span>
+              <span class="type-tag type-{{ p.type }}">{{ p.type === 'phone' ? (p.phoneCondition | label:'phoneCondition') : (p.type | label:'type') }}</span>
+              <ng-container *ngIf="p.brandId"> · {{ brandName.get(p.brandId) }}</ng-container>
+            </div>
+          </td>
+
+          <!-- Chi tiết theo loại -->
+          <td [ngSwitch]="p.type" class="detail">
+            <ng-container *ngSwitchCase="'phone'">
+              <div *ngIf="p.colorId">
+                <span class="swatch" [style.background]="colorMap.get(p.colorId)?.hex"></span>
+                {{ colorName(p) }} · {{ p.version }}
+              </div>
+              <div class="muted" *ngIf="isUsedPhone(p)">{{ p.conditionGrade | label:'condition' }} · Pin {{ p.batteryHealth }}%</div>
+              <div class="muted" *ngIf="!isUsedPhone(p)">Nguyên seal · BH {{ p.warrantyMonths }}th</div>
+            </ng-container>
+            <ng-container *ngSwitchCase="'accessory'">
+              <div>{{ p.accessoryCategory | label:'accessoryCategory' }}</div>
+              <div class="muted text-truncate" style="max-width:220px" [title]="compatibleText(p)">{{ compatibleText(p) }}</div>
+            </ng-container>
+            <ng-container *ngSwitchCase="'service'">
+              <div>{{ p.serviceCategory | label:'serviceCategory' }}</div>
+              <div class="muted">{{ p.duration }}<ng-container *ngIf="p.warrantyMonths"> · BH {{ p.warrantyMonths }}th</ng-container></div>
+            </ng-container>
+          </td>
+
+          <td class="text-end fw-semibold text-nowrap">
+            <span class="muted fw-normal" *ngIf="p.priceFrom">Từ </span>{{ p.price | vnd }}
+            <div class="muted text-decoration-line-through fw-normal" *ngIf="p.originalPrice">{{ p.originalPrice | vnd }}</div>
+          </td>
+          <td class="text-end muted text-nowrap">{{ p.costPrice | vnd }}</td>
+
+          <td class="text-center text-nowrap">
+            <ng-container *ngIf="hasStock(p); else noStock">
+              <div class="stepper" [class.low]="p.stock <= 2">
+                <button (click)="changeStock(p, -1)" [disabled]="p.stock <= 0">−</button>
+                <span>{{ p.stock }}</span>
+                <button (click)="changeStock(p, 1)">+</button>
+              </div>
+              <div class="text-danger small" *ngIf="p.stock === 0">Hết hàng</div>
+            </ng-container>
+            <ng-template #noStock><span class="muted">{{ p.type === 'service' ? '—' : '1 chiếc' }}</span></ng-template>
+          </td>
+
+          <td class="text-center">{{ inquiryCount.get(p.id) || 0 }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-link text-decoration-none p-0 fs-5" (click)="toggleFeatured(p)"
+                    [title]="p.isFeatured ? 'Bỏ nổi bật' : 'Đặt nổi bật trên trang chủ'">
+              {{ p.isFeatured ? '★' : '☆' }}
+            </button>
+          </td>
+          <td style="min-width:120px">
+            <select class="form-select form-select-sm" [ngModel]="p.status" (ngModelChange)="changeStatus(p, $event)" [name]="'st' + p.id">
+              <option *ngFor="let s of statusesFor(p)" [value]="s">{{ statusLabels[s] }}</option>
+            </select>
+          </td>
+          <td class="text-end pe-3 text-nowrap">
+            <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/admin/products', p.id]">Sửa</a>
+            <button class="btn btn-sm btn-outline-danger" (click)="remove(p)">Xoá</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="empty" *ngIf="filtered.length === 0">Không có sản phẩm nào phù hợp</div>
+</div>

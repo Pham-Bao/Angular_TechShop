@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +9,11 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'MiniPhone';
+  isAdmin = location.pathname.startsWith('/admin');
+
+  constructor(router: Router) {
+    router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(e => {
+      this.isAdmin = (e as NavigationEnd).urlAfterRedirects.startsWith('/admin');
+    });
+  }
 }

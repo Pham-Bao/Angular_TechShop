@@ -9,7 +9,7 @@ type Color = 'red' | 'blue' | 'green' | 'yellow';
 })
 export class ProductImageComponent implements OnInit {
   productName = 'iPhone 15 Pro';
-  productDescription = 'iPhone 15 pro is the hall of the beauty and smart';
+  productDescription = 'Nơi vẻ đẹp và sự thông minh hội tụ.';
   colors: Color[] = ['red', 'blue', 'green', 'yellow'];
   selectedStorage: string = '128GB';
 

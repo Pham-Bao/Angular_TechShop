@@ -1,3 +1,27 @@
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding: 56px var(--gutter) 40px;
+  color: var(--text);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.intro h2 {
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 600;
+}
+
 .responsive-video {
     width: 100%;
     transition: width 0.3s ease, border-radius 0.3s ease;

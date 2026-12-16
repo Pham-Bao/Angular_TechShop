@@ -96,41 +96,18 @@
   </svg>
 </section>
 
-<div class="container" [class.active]="isDropdownVisibleShop">
-
-  <div class="products-container mt-5">
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/mac.png" alt="Mac" />
-      <p>Mac</p>
+<!-- Nhãn hàng -->
+<section class="brands">
+  <div class="brand-card" *ngFor="let brand of brands" (click)="goToBrand(brand.name)" [attr.aria-label]="brand.name">
+    <div class="brand-logo">
+      <img *ngIf="brand.logo; else textLogo" [src]="brand.logo" [alt]="'Logo ' + brand.name" [class]="'logo-' + brand.key" />
+      <!-- Chưa có logo chính thức: dùng logo chữ -->
+      <ng-template #textLogo>
+        <span *ngIf="brand.key === 'dr'" class="wordmark wm-dr">DR<i>+</i></span>
+        <span *ngIf="brand.key === 'kingkong'" class="wordmark wm-kingkong">KING<i>KONG</i></span>
+      </ng-template>
     </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/iphone.png" alt="iPhone" />
-      <p>iPhone</p>
-    </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/ipad.png" alt="iPad" />
-      <p>iPad</p>
-    </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/watch.png" alt="Apple Watch" />
-      <p>Apple Watch</p>
-    </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/airPods.png" alt="AirPods" />
-      <p>AirPods</p>
-    </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/tag.png" alt="Airtag" />
-      <p>Airtag</p>
-    </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/appleTV.png" alt="Apple TV 4k" />
-      <p>Apple TV 4k</p>
-    </div>
-    <div class="rf-productnav-card-content" (click)="openModal('Mac')">
-      <img src="assets/img/pk.png" alt="Phụ kiện Apple" />
-      <p>AirPods</p>
-    </div>
+    <p>{{ brand.name }}</p>
   </div>
-</div>
+</section>
 <app-product-notification-modal></app-product-notification-modal>

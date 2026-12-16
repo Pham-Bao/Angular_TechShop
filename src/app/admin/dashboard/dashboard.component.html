@@ -1,0 +1,122 @@
+<div class="page-head">
+  <div>
+    <h1>Tổng quan</h1>
+    <p>Tình hình kho hàng và khách liên hệ</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" routerLink="/admin/products/new" [queryParams]="{ type: 'phone' }">+ iPhone</a>
+    <a class="btn btn-outline-primary" routerLink="/admin/products/new" [queryParams]="{ type: 'accessory' }">+ Hàng hoá</a>
+  </div>
+</div>
+
+<div class="stats">
+  <a class="card-box stat" routerLink="/admin/products" [queryParams]="{ type: 'phone' }">
+    <div class="stat-label">iPhone cũ đang bán</div>
+    <div class="stat-value">{{ usedOnSale }}</div>
+    <div class="muted">+ {{ usedReserved }} máy đã cọc · {{ newPhoneUnits }} máy mới</div>
+  </a>
+  <a class="card-box stat" routerLink="/admin/products" [queryParams]="{ type: 'accessory' }">
+    <div class="stat-label">Hàng hoá trong kho</div>
+    <div class="stat-value">{{ accessoryUnits }}</div>
+    <div class="muted" [class.text-danger]="lowStock.length">{{ lowStock.length ? lowStock.length + ' mặt hàng sắp hết' : 'Đủ hàng' }}</div>
+  </a>
+  <div class="card-box stat">
+    <div class="stat-label">Vốn đang nằm trong kho</div>
+    <div class="stat-value">{{ stockValue | vnd }}</div>
+    <div class="muted">Tính theo giá nhập × số lượng</div>
+  </div>
+  <div class="card-box stat">
+    <div class="stat-label">Máy cũ bán trong tháng</div>
+    <div class="stat-value">{{ soldThisMonth.length }} máy</div>
+    <div class="muted">DT {{ revenueThisMonth | vnd }} · <span class="text-success fw-semibold">Lãi {{ profitThisMonth | vnd }}</span></div>
+  </div>
+  <a class="card-box stat" routerLink="/admin/inquiries">
+    <div class="stat-label">Khách liên hệ (7 ngày)</div>
+    <div class="stat-value">{{ inquiriesThisWeek }}</div>
+    <div class="muted" [class.text-danger]="pendingInquiries">{{ pendingInquiries ? pendingInquiries + ' chưa xử lý →' : 'Đã xử lý hết' }}</div>
+  </a>
+</div>
+
+<div class="grid-2">
+  <div class="card-box">
+    <div class="box-head"><h2>Được hỏi nhiều nhất</h2></div>
+    <div class="empty" *ngIf="topInquired.length === 0">Chưa có lượt liên hệ</div>
+    <table class="table table-admin" *ngIf="topInquired.length">
+      <tbody>
+        <tr *ngFor="let t of topInquired">
+          <td>
+            <a [routerLink]="['/admin/products', t.product.id]" class="text-decoration-none text-dark">
+              <span class="mono muted">{{ t.product.code }}</span>
+              <b class="ms-1">{{ t.product.name }} {{ t.product.storage ?? '' }}</b>
+            </a>
+          </td>
+          <td><span class="badge-status st-{{ t.product.status }}">{{ t.product.status | label:'status' }}</span></td>
+          <td class="text-end fw-semibold text-nowrap">{{ t.count }} lượt</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-box">
+    <div class="box-head"><h2>Sắp hết hàng</h2><span class="muted">Còn ≤ 2</span></div>
+    <div class="empty" *ngIf="lowStock.length === 0">Không có mặt hàng nào sắp hết 👍</div>
+    <table class="table table-admin" *ngIf="lowStock.length">
+      <tbody>
+        <tr *ngFor="let p of lowStock">
+          <td>
+            <a [routerLink]="['/admin/products', p.id]" class="text-decoration-none text-dark">
+              <span class="mono muted">{{ p.code }}</span> <b class="ms-1">{{ p.name }} {{ p.storage ?? '' }}</b>
+            </a>
+          </td>
+          <td class="text-end text-nowrap">
+            <span class="badge" [class.bg-danger]="p.stock === 0" [class.bg-warning]="p.stock > 0" [class.text-dark]="p.stock > 0">
+              {{ p.stock === 0 ? 'Hết hàng' : 'Còn ' + p.stock }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-box">
+    <div class="box-head">
+      <h2>Liên hệ mới nhất</h2>
+      <a routerLink="/admin/inquiries" class="small">Xem tất cả</a>
+    </div>
+    <table class="table table-admin">
+      <tbody>
+        <tr *ngFor="let i of recentInquiries">
+          <td><span class="badge bg-light text-dark border">{{ i.channel | label:'channel' }}</span></td>
+          <td>
+            <span class="mono muted">{{ productOf(i.productId)?.code }}</span>
+            {{ productOf(i.productId)?.name }}
+          </td>
+          <td class="muted text-end text-nowrap">{{ i.createdAt | date:'HH:mm dd/MM' }}</td>
+          <td class="text-end"><span *ngIf="!i.handled" class="badge bg-danger">Mới</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-box">
+    <div class="box-head">
+      <h2>Mới đăng</h2>
+      <a routerLink="/admin/products" class="small">Xem tất cả</a>
+    </div>
+    <table class="table table-admin">
+      <tbody>
+        <tr *ngFor="let p of latestProducts">
+          <td style="width:56px">
+            <img *ngIf="p.images[0]; else noImg" [src]="p.images[0]" class="thumb" alt="">
+            <ng-template #noImg><span class="thumb thumb-empty">No img</span></ng-template>
+          </td>
+          <td>
+            <a [routerLink]="['/admin/products', p.id]" class="text-decoration-none text-dark"><b>{{ p.name }} {{ p.storage ?? '' }}</b></a>
+            <div class="muted"><span class="mono">{{ p.code }}</span> · {{ p.createdAt | date:'dd/MM' }}</div>
+          </td>
+          <td class="text-end fw-semibold text-nowrap">{{ p.price | vnd }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

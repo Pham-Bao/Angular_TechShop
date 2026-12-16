@@ -5,7 +5,7 @@ import { CartItem, CartService } from '../cart.service';
 @Component({
   selector: 'app-cart-page',
   templateUrl: './cart-page.component.html',
-  styleUrls: ['./cart-page.component.css']
+  styleUrls: ['../checkout-shared.css', './cart-page.component.css']
 })
 export class CartPageComponent {
   items: CartItem[] = [];

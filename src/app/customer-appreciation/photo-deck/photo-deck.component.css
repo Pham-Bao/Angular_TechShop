@@ -1,0 +1,78 @@
+:host { --w: 290px; display: block; width: calc(var(--w) + 130px); }
+
+.deck { position: relative; height: calc(var(--w) * 4 / 3); }
+
+.card {
+  --x: 0px;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--w);
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #1d1d1f;
+  /* viền mảnh để ảnh tối không chìm vào nền đen */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 18px 40px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  touch-action: pan-y; /* vuốt dọc vẫn cuộn trang bình thường */
+  user-select: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+}
+
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* Ảnh phía sau tối dần để ảnh trên cùng nổi bật */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--d) * 0.13);
+  transition: opacity 0.45s;
+}
+
+.spread .card { transform: translateX(calc(var(--d) * 28px)) rotate(calc(var(--d) * 4deg)) scale(calc(1 - var(--d) * 0.05)); }
+.spread .card.dragging {
+  transform: translateX(var(--x)) rotate(var(--r, 0deg));
+  transition: none;
+  cursor: grabbing;
+}
+.spread .card.out-left { transform: translateX(-120%) rotate(-16deg); opacity: 0; transition-duration: 0.26s; }
+.spread .card.out-right { transform: translateX(120%) rotate(16deg); opacity: 0; transition-duration: 0.26s; }
+.spread .card.hidden-card { opacity: 0; pointer-events: none; }
+.card:focus { outline: none; }
+.card[tabindex="0"]:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--w);
+  margin-top: 20px;
+  font-size: 14px;
+  color: #a1a1a6;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #2a2a2a;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.controls button:hover { background: #444; }
+.controls button:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+.controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 900px) { :host { --w: 220px; margin: 0 auto; } }
+
+@media (prefers-reduced-motion: reduce) { .card, .card::after { transition: none; } }

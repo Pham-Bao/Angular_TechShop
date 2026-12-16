@@ -7,16 +7,16 @@
            <a class="nav-link text" 
               href="#" 
               [ngClass]="{ 'active': activeLink === 'overview' }" 
-              (click)="setActiveLink('overview')">Tổng Quan</a>
+              (click)="setActiveLink('overview'); $event.preventDefault()">Tổng Quan</a>
            <a class="nav-link text" 
               href="#" 
               [ngClass]="{ 'active': activeLink === 'android-to-iphone' }" 
-              (click)="setActiveLink('android-to-iphone')">Chuyển Từ Android Sang iPhone</a>
+              (click)="setActiveLink('android-to-iphone'); $event.preventDefault()">Chuyển Từ Android Sang iPhone</a>
            <a class="nav-link text" 
               href="#" 
               [ngClass]="{ 'active': activeLink === 'specs' }" 
-              (click)="setActiveLink('specs')">Thông Số Kỹ Thuật</a>
-           <a class="nav-link btn-mua  text-white mt-1" (click)="navigateToBuyProduct()">Mua</a>
+              (click)="setActiveLink('specs'); $event.preventDefault()">Thông Số Kỹ Thuật</a>
+           <a class="nav-link btn-mua  text-white" (click)="navigateToBuyProduct()">Mua</a>
        </nav>
    </div>
 </div>

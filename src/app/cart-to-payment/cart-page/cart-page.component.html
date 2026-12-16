@@ -1,32 +1,41 @@
-<div class="cart-page">
-  <div class="cart-items-container" *ngIf="items.length; else emptyCart">
-    <div class="cart-item" *ngFor="let item of items; let i = index">
-      <input type="checkbox" class="checkbox" [checked]="item.selected" (change)="toggleSelected(i)" />
-      <div class="product-image">
-        <img [src]="item.image" [alt]="item.name" />
-      </div>
-      <div class="item-details">
-        <div class="item-name">{{ item.name }}</div>
-        <div class="color-circle" [style.background-color]="item.colorCode"></div>
-        <div class="quantity-selector">
-          <button class="quantity-btn" (click)="updateQuantity(i, -1)">-</button>
-          <div class="quantity">{{ item.quantity }}</div>
-          <button class="quantity-btn" (click)="updateQuantity(i, 1)">+</button>
+<ng-container *ngIf="items.length; else emptyCart">
+  <h1>Giỏ hàng</h1>
+  <div class="layout">
+    <div class="panel">
+      <div class="line" *ngFor="let item of items; let i = index">
+        <input type="checkbox" class="checkbox" [checked]="item.selected" (change)="toggleSelected(i)"
+               [attr.aria-label]="'Chọn ' + item.name" />
+        <img class="thumb" [src]="item.image" [alt]="item.name" />
+        <div class="line-info">
+          <div class="line-name">{{ item.name }}</div>
+          <div class="line-meta color"><span [style.background-color]="item.colorCode"></span>{{ item.color }}</div>
+          <div class="quantity">
+            <button type="button" (click)="updateQuantity(i, -1)" [disabled]="item.quantity <= 1" aria-label="Giảm số lượng">−</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="updateQuantity(i, 1)" aria-label="Tăng số lượng">+</button>
+          </div>
+        </div>
+        <div class="line-end">
+          <div class="line-price">{{ item.price * item.quantity | number }}đ</div>
+          <button type="button" class="remove" (click)="removeItem(i)">Xóa</button>
         </div>
       </div>
-      <div class="item-price">{{ item.price * item.quantity | number }}đ</div>
-      <button class="delete-btn" (click)="removeItem(i)">✖</button>
+    </div>
+
+    <div class="panel">
+      <div class="total">
+        <span>Tổng cộng</span>
+        <strong>{{ total | number }}đ</strong>
+      </div>
+      <button type="button" class="primary-btn" [disabled]="!hasSelectedItems" (click)="checkout()">Đặt hàng</button>
     </div>
   </div>
+</ng-container>
 
-  <ng-template #emptyCart>
-    <p class="empty-cart">Giỏ hàng của bạn đang trống.</p>
-  </ng-template>
-
-  <div class="total-price" *ngIf="items.length">
-    <button class="checkout-btn" [disabled]="!hasSelectedItems" (click)="checkout()">
-      {{ total | number }}đ
-      <span class="arrow">➔</span>
-    </button>
+<ng-template #emptyCart>
+  <div class="empty">
+    <h1>Giỏ hàng trống</h1>
+    <p>Bạn chưa thêm sản phẩm nào vào giỏ hàng.</p>
+    <a class="primary-btn" routerLink="/product-page">Xem sản phẩm</a>
   </div>
-</div>
+</ng-template>

@@ -1,0 +1,260 @@
+<div class="page-head">
+  <div>
+    <a routerLink="/admin/products" [queryParams]="{ type: product.type }" class="small text-decoration-none">← Danh sách sản phẩm</a>
+    <h1 class="mt-1">{{ isNew ? 'Thêm ' + (product.type | label:'type') : 'Sửa ' + product.code }}</h1>
+    <p *ngIf="!isNew">Đăng ngày {{ product.createdAt | date:'dd/MM/yyyy HH:mm' }} · Cập nhật {{ product.updatedAt | date:'dd/MM/yyyy HH:mm' }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-outline-primary" (click)="save(false)">Lưu</button>
+    <button class="btn btn-primary" (click)="save(true)">Lưu & quay lại</button>
+  </div>
+</div>
+
+<div class="alert alert-warning" *ngIf="notFound">Không tìm thấy sản phẩm này. Bạn đang tạo sản phẩm mới.</div>
+<div class="alert alert-success py-2" *ngIf="saved">Đã lưu.</div>
+<div class="alert alert-danger" *ngIf="errors.length">
+  <div *ngFor="let e of errors">• {{ e }}</div>
+</div>
+
+<!-- Chọn loại (chỉ khi tạo mới) -->
+<div class="type-picker mb-3" *ngIf="isNew">
+  <button *ngFor="let t of typeOptions" type="button" class="type-card" [class.on]="product.type === t[0]" (click)="changeType(t[0])">
+    <span class="type-icon">{{ t[0] === 'phone' ? '📱' : t[0] === 'accessory' ? '🎧' : '🛠️' }}</span>
+    <span>
+      <b>{{ t[1] }}</b>
+      <small *ngIf="t[0] === 'phone'">Máy mới & máy cũ</small>
+      <small *ngIf="t[0] === 'accessory'">Ốp, cường lực, sạc, cáp...</small>
+      <small *ngIf="t[0] === 'service'">Thay pin, bảo hành, sửa chữa</small>
+    </span>
+  </button>
+</div>
+
+<div class="form-grid">
+  <div class="d-flex flex-column gap-3">
+
+    <!-- ============ iPhone ============ -->
+    <div class="card-box" *ngIf="product.type === 'phone'">
+      <h2 class="box-title">Thông tin máy</h2>
+
+      <div class="seg mb-3">
+        <button type="button" [class.on]="product.phoneCondition === 'used'" (click)="changePhoneCondition('used')">Máy cũ</button>
+        <button type="button" [class.on]="product.phoneCondition === 'new'" (click)="changePhoneCondition('new')">Máy mới</button>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Đời máy *</label>
+          <select class="form-select" [(ngModel)]="product.phoneModelId" (ngModelChange)="onModelChange()" name="phoneModelId">
+            <option *ngFor="let m of selectableModels" [ngValue]="m.id">{{ m.name }}{{ m.isActive ? '' : ' (ngừng KD)' }}</option>
+          </select>
+          <div class="muted mt-1">Thiếu đời máy? <a routerLink="/admin/phone-config">Thêm ở "Đời máy & Màu"</a></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Phiên bản</label>
+          <input class="form-control" [(ngModel)]="product.version" name="version" list="versionList">
+          <datalist id="versionList"><option *ngFor="let v of versions" [value]="v"></option></datalist>
+        </div>
+
+        <div class="col-12" *ngIf="currentModel as m">
+          <label class="form-label">Dung lượng *</label>
+          <div class="d-flex flex-wrap gap-2">
+            <button *ngFor="let s of m.storages" type="button" class="chip" [class.on]="product.storage === s" (click)="product.storage = s">{{ s }}</button>
+          </div>
+        </div>
+
+        <div class="col-12" *ngIf="currentModel">
+          <label class="form-label">Màu * <span class="muted fw-normal" *ngIf="selectedColor">{{ selectedColor.name }} · <span class="mono">{{ selectedColor.hex }}</span></span></label>
+          <div class="d-flex flex-wrap gap-2">
+            <button *ngFor="let c of modelColors" type="button" class="chip" [class.on]="product.colorId === c.id" (click)="product.colorId = c.id">
+              <span class="swatch" [style.background]="c.hex"></span>{{ c.name }}
+            </button>
+          </div>
+        </div>
+
+        <ng-container *ngIf="isUsed">
+          <div class="col-6 col-md-4">
+            <label class="form-label">Ngoại hình</label>
+            <select class="form-select" [(ngModel)]="product.conditionGrade" name="conditionGrade">
+              <option *ngFor="let c of conditions" [value]="c[0]">{{ c[1] }}</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label">Pin (%) *</label>
+            <input class="form-control" type="number" min="0" max="100" [(ngModel)]="product.batteryHealth" name="battery">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">IMEI <span class="muted fw-normal">(chỉ admin thấy)</span></label>
+            <input class="form-control mono" [(ngModel)]="product.imei" name="imei">
+          </div>
+        </ng-container>
+
+        <div class="col-6 col-md-4">
+          <label class="form-label">Bảo hành (tháng)</label>
+          <input class="form-control" type="number" min="0" [(ngModel)]="product.warrantyMonths" name="warranty">
+        </div>
+        <div class="col-6 col-md-8">
+          <label class="form-label">Phụ kiện kèm theo</label>
+          <input class="form-control" [(ngModel)]="product.accessories" name="accessories" placeholder="Fullbox / Máy + cáp / Máy">
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Hàng hoá ============ -->
+    <div class="card-box" *ngIf="product.type === 'accessory'">
+      <h2 class="box-title">Thông tin hàng hoá</h2>
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Tên hàng hoá *</label>
+          <input class="form-control" [(ngModel)]="product.name" name="name" placeholder="VD: Ốp lưng MagSafe trong suốt">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Danh mục</label>
+          <select class="form-select" [(ngModel)]="product.accessoryCategory" name="accessoryCategory">
+            <option *ngFor="let c of accessoryCategories" [value]="c[0]">{{ c[1] }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Thương hiệu</label>
+          <select class="form-select" [(ngModel)]="product.brandId" name="brandId">
+            <option [ngValue]="null">— Không có —</option>
+            <option *ngFor="let b of brands" [ngValue]="b.id">{{ b.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Bảo hành (tháng)</label>
+          <input class="form-control" type="number" min="0" [(ngModel)]="product.warrantyMonths" name="warranty">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Đời máy tương thích * <span class="muted fw-normal">({{ product.compatibleModelIds?.length || 0 }} đời)</span></label>
+          <div class="d-flex flex-wrap gap-1 mb-2">
+            <button class="btn btn-sm btn-light" (click)="selectCompatible('all')">Chọn tất cả</button>
+            <button class="btn btn-sm btn-light" *ngFor="let g of generations" (click)="selectCompatible(g)">+ Dòng {{ g }}</button>
+            <button class="btn btn-sm btn-light text-danger" (click)="selectCompatible('none')">Bỏ chọn</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button *ngFor="let m of models" type="button" class="chip" [class.on]="product.compatibleModelIds?.includes(m.id)" (click)="toggleCompatible(m.id)">
+              {{ m.name }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Dịch vụ ============ -->
+    <div class="card-box" *ngIf="product.type === 'service'">
+      <h2 class="box-title">Thông tin dịch vụ</h2>
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Tên dịch vụ *</label>
+          <input class="form-control" [(ngModel)]="product.name" name="name" placeholder="VD: Thay pin iPhone">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Nhóm dịch vụ</label>
+          <select class="form-select" [(ngModel)]="product.serviceCategory" name="serviceCategory">
+            <option *ngFor="let c of serviceCategories" [value]="c[0]">{{ c[1] }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Thời gian thực hiện</label>
+          <input class="form-control" [(ngModel)]="product.duration" name="duration" placeholder="VD: 30 phút, 1–2 ngày">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Bảo hành (tháng)</label>
+          <input class="form-control" type="number" min="0" [(ngModel)]="product.warrantyMonths" name="warranty">
+        </div>
+      </div>
+    </div>
+
+    <!-- Mô tả -->
+    <div class="card-box">
+      <h2 class="box-title">Mô tả cho khách</h2>
+      <textarea class="form-control" rows="4" [(ngModel)]="product.description" name="description"
+                [placeholder]="product.type === 'phone' ? 'Tình trạng chi tiết, đã thay linh kiện gì, lỗi nhỏ nếu có...' : product.type === 'service' ? 'Quy trình, điều kiện áp dụng, cam kết...' : 'Chất liệu, tính năng nổi bật...'"></textarea>
+    </div>
+
+    <!-- Ảnh -->
+    <div class="card-box">
+      <h2 class="box-title">Ảnh <span class="muted fw-normal">(ảnh đầu tiên là ảnh bìa)</span></h2>
+      <div class="images">
+        <div class="img-item" *ngFor="let img of product.images; let i = index">
+          <img [src]="img" alt="">
+          <span class="cover-tag" *ngIf="i === 0">Ảnh bìa</span>
+          <div class="img-actions">
+            <button class="btn btn-sm btn-light" (click)="moveImage(i, -1)" [disabled]="i === 0" title="Lên trước">←</button>
+            <button class="btn btn-sm btn-light" (click)="moveImage(i, 1)" [disabled]="i === product.images.length - 1" title="Ra sau">→</button>
+            <button class="btn btn-sm btn-danger" (click)="removeImage(i)" title="Xoá">✕</button>
+          </div>
+        </div>
+        <label class="img-add">
+          <input type="file" accept="image/*" multiple hidden (change)="onFilesPicked($event)">
+          <span>+ Chọn ảnh</span>
+        </label>
+      </div>
+      <div class="input-group mt-3">
+        <input class="form-control" placeholder="Hoặc dán link ảnh (VD: assets/img/iphone13.png)" [(ngModel)]="newImageUrl" name="newImageUrl" (keyup.enter)="addImageUrl()">
+        <button class="btn btn-outline-secondary" (click)="addImageUrl()">Thêm link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column gap-3">
+    <!-- Tóm tắt -->
+    <div class="card-box summary">
+      <div class="muted mono">{{ product.code }}</div>
+      <div class="fw-bold fs-6">{{ displayName || 'Chưa nhập tên' }}</div>
+      <div class="d-flex align-items-center gap-2 mt-1" *ngIf="product.type === 'phone' && selectedColor">
+        <span class="swatch lg" [style.background]="selectedColor.hex"></span>
+        <span class="muted">{{ product.phoneCondition | label:'phoneCondition' }}</span>
+      </div>
+    </div>
+
+    <!-- Giá -->
+    <div class="card-box">
+      <h2 class="box-title">Giá</h2>
+      <label class="form-label">Giá bán *</label>
+      <input class="form-control mb-1" type="number" min="0" step="10000" [(ngModel)]="product.price" name="price">
+      <div class="muted mb-2">{{ product.priceFrom ? 'Từ ' : '' }}{{ product.price | vnd }}</div>
+      <div class="form-check mb-3" *ngIf="product.type === 'service'">
+        <input class="form-check-input" type="checkbox" id="priceFrom" [(ngModel)]="product.priceFrom" name="priceFrom">
+        <label class="form-check-label" for="priceFrom">Hiển thị "Từ ..." (giá tuỳ đời máy)</label>
+      </div>
+
+      <label class="form-label">Giá gốc <span class="muted fw-normal">(hiện gạch ngang, không bắt buộc)</span></label>
+      <input class="form-control mb-3" type="number" min="0" step="10000" [(ngModel)]="product.originalPrice" name="originalPrice">
+
+      <label class="form-label">{{ product.type === 'service' ? 'Chi phí linh kiện/vốn' : 'Giá nhập' }} <span class="muted fw-normal">(chỉ admin thấy)</span></label>
+      <input class="form-control mb-2" type="number" min="0" step="10000" [(ngModel)]="product.costPrice" name="costPrice">
+      <div *ngIf="profit !== null" class="profit" [class.neg]="profit < 0">
+        Lãi dự kiến{{ hasStock ? ' / sản phẩm' : '' }}: <b>{{ profit | vnd }}</b>
+      </div>
+    </div>
+
+    <!-- Tồn kho -->
+    <div class="card-box" *ngIf="hasStock">
+      <h2 class="box-title">Tồn kho</h2>
+      <label class="form-label">Số lượng đang có</label>
+      <input class="form-control" type="number" min="0" [(ngModel)]="product.stock" name="stock">
+      <div class="text-danger small mt-1" *ngIf="product.stock === 0">Hết hàng — web sẽ hiện "Liên hệ đặt hàng"</div>
+    </div>
+
+    <!-- Hiển thị -->
+    <div class="card-box">
+      <h2 class="box-title">Hiển thị</h2>
+      <label class="form-label">Trạng thái</label>
+      <select class="form-select mb-3" [(ngModel)]="product.status" name="status">
+        <option *ngFor="let s of statuses" [value]="s">{{ statusLabels[s] }}</option>
+      </select>
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="featured" [(ngModel)]="product.isFeatured" name="isFeatured">
+        <label class="form-check-label" for="featured">Nổi bật trên trang chủ</label>
+      </div>
+      <div class="muted mt-2" *ngIf="product.soldAt">Đã bán ngày {{ product.soldAt | date:'dd/MM/yyyy' }}</div>
+    </div>
+
+    <!-- Xem trước tin nhắn Zalo -->
+    <div class="card-box">
+      <h2 class="box-title">Tin nhắn Zalo mẫu của khách</h2>
+      <div class="zalo-bubble">{{ zaloPreview }}</div>
+    </div>
+  </div>
+</div>

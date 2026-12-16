@@ -1,92 +1,62 @@
-<div class="container">
-  <div class="container-fluid py-5">
-    <div class="row align-items-center">
-      <div class="col-lg-8">
-        <h1 class="mb-3">Mua iPhone 15</h1>
-        <p class="lead mb-1">Từ 22.999.000đ hoặc 936.000đ/tháng trong 24 tháng*</p>
-        <p class="text-muted">Trả góp theo tháng với phí dịch vụ thực 1.67%, sau khi thanh toán lần đầu 20%.</p>
-      </div>
-      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-        <p class="special-offer mb-3">Nhận 800.000đ - 22.000.000đ khi đổi.</p>
-        <p class="support-offer">Có tài trợ.</p>
+<section class="buy">
+  <header class="buy-header">
+    <div>
+      <h1>Mua iPhone 15</h1>
+      <p class="lead">Từ 22.999.000đ hoặc 936.000đ/tháng trong 24 tháng*</p>
     </div>
-    
+    <div class="offers">
+      <span>Nhận 800.000đ - 22.000.000đ khi đổi máy</span>
+      <span>Có tài trợ</span>
     </div>
-  </div>
-  
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8">
-        <div class="product-image-container">
-          <button (click)="changeImage(selectedImageIndex - 1)" [disabled]="selectedImageIndex === 0" class="custom-carousel-button left-btn">
-            &#10094;
-          </button>
-          <img [src]="selectedImages[selectedImageIndex]" alt="Product Image" class="product-image">
-          <button (click)="changeImage(selectedImageIndex + 1)" [disabled]="selectedImageIndex === selectedImages.length - 1" class="right-btn custom-carousel-button">
-            &#10095;
-          </button>
-        </div>
+  </header>
+
+  <div class="buy-body">
+    <div class="gallery">
+      <button *ngIf="selectedImages.length > 1" type="button" class="gallery-btn left-btn" aria-label="Ảnh trước"
+              (click)="changeImage(selectedImageIndex - 1)" [disabled]="selectedImageIndex === 0">&#10094;</button>
+      <img [src]="selectedImages[selectedImageIndex]" [alt]="'iPhone 15 màu ' + colors[selectedColorIndex].colorName">
+      <button *ngIf="selectedImages.length > 1" type="button" class="gallery-btn right-btn" aria-label="Ảnh sau"
+              (click)="changeImage(selectedImageIndex + 1)" [disabled]="selectedImageIndex === selectedImages.length - 1">&#10095;</button>
+    </div>
+
+    <div class="options">
+      <h2>Màu. <span>Chọn màu bạn yêu thích.</span></h2>
+      <p class="color-name">Màu - {{ colors[selectedColorIndex].colorName }}</p>
+      <div class="colors">
+        <button *ngFor="let color of colors; let i = index" type="button"
+                [style.background-color]="color.colorCode"
+                [class.selected]="i === selectedColorIndex"
+                [attr.aria-label]="color.colorName"
+                [attr.aria-pressed]="i === selectedColorIndex"
+                (click)="changeColor(i)"></button>
       </div>
-      
-      <div class="col-lg-4">
-        <div class="container-fluid">
-        <h4>Màu. Chọn màu bạn yêu thích.</h4>
-        <h5 class="py-4">Màu - {{ colors[selectedColorIndex].colorName }}</h5>
-        <div class="color-options">
-          <div *ngFor="let color of colors; let i = index"
-               [style.background-color]="color.colorCode"
-               [class.selected]="i === selectedColorIndex"
-               (click)="changeColor(i)">
-          </div>
-        </div>
-        </div>
 
+      <h2>Dung lượng. <span>Bạn cần bao nhiêu?</span></h2>
+      <button type="button" class="option" *ngFor="let opt of storageOptions"
+              [class.selected]="selectedOption === opt.capacity"
+              [attr.aria-pressed]="selectedOption === opt.capacity"
+              (click)="selectOption(opt.capacity)">
+        <span class="capacity">{{ opt.capacity }}</span>
+        <span class="price">
+          {{ opt.price | number }}đ
+          <small>hoặc {{ opt.installment | number }}đ/tháng trong 24 tháng*</small>
+        </span>
+      </button>
 
-
-        <div class="container-fluid">
-          <div class="storage-options py-5 ">
-            <h3>Dung lượng lưu trữ. Bạn cần bao nhiêu dung lượng?</h3>
-            <div class="option mt-5" *ngFor="let opt of storageOptions" [class.selected]="selectedOption === opt.capacity" (click)="selectOption(opt.capacity)">
-              <div class="capacity">{{ opt.capacity }}<sup>2</sup></div>
-              <div class="price">{{ opt.price | number }}đ</div>
-              <div class="installment">hoặc {{ opt.installment | number }}đ/tháng trong 24 tháng*</div>
-            </div>
-            <p class="note container">
-              Trả góp theo tháng với phí dịch vụ thực 1.67%, sau khi thanh toán lần đầu 20%. Có thêm tùy chọn thanh toán khi hoàn tất giao dịch.
-            </p>
-          </div>
-
-          <div class="buy-actions py-3">
-            <button class="btn btn-dark btn-lg" (click)="addToCart()">Thêm vào giỏ hàng</button>
-          </div>
-        </div>
-
+      <div class="summary">
+        <p>iPhone 15 {{ selectedOption }} - {{ colors[selectedColorIndex].colorName }}</p>
+        <strong>{{ selectedStorage.price | number }}đ</strong>
+        <button type="button" class="add-btn" (click)="addToCart()">Thêm vào giỏ hàng</button>
       </div>
+
+      <p class="note">
+        * Trả góp theo tháng với phí dịch vụ thực 1.67%, sau khi thanh toán lần đầu 20%. Có thêm tùy chọn thanh toán khi hoàn tất giao dịch.
+      </p>
     </div>
   </div>
 
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8">
-        <div class="container">
-          <h1 class="main-title">
-              Cửa Hàng.
-              <span class="sub-title-text">Cách tốt nhất để mua sản phẩm bạn thích.</span>
-          </h1>
-      </div>
-
-
-      </div>
-      <div class="col-lg-4">
-        <div class="support-offer">
-          <h4>Chương trình được hoạt động như thế nào.</h4>
-          <p>Chúng tôi sẽ hướng dẫn bạn thông qua quy trình từng bước.</p>
-        </div>
-
-      </div>
-    </div>
-
+  <div class="help">
+    <h3>Chương trình hoạt động như thế nào?</h3>
+    <p>Chúng tôi sẽ hướng dẫn bạn thông qua quy trình từng bước.</p>
   </div>
-  
-  
-  
+</section>

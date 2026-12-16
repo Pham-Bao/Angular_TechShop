@@ -1,3 +1,16 @@
+:root {
+  /* Lề hai bên để mọi khối thẳng hàng với navbar (nội dung rộng tối đa 1160px) */
+  --gutter: max(20px, calc((100% - 1160px) / 2));
+  --text: #1d1d1f;
+  --text-soft: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0071e3;
+  --radius: 18px;
+}
+
+/* Khoá cuộn trang phía sau khi đang xem ảnh lớn */
+html:has(dialog.viewer[open]) { overflow: hidden; }
+
 body, html {
     margin: 0;
     padding: 0;

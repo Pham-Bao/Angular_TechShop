@@ -1,0 +1,65 @@
+/* Style dùng chung cho các trang admin (kết hợp Bootstrap 5 đã có trong index.html) */
+:host { display: block; }
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.page-head h1 { font-size: 22px; font-weight: 700; margin: 0; }
+.page-head p { margin: 2px 0 0; color: #6e6e73; font-size: 14px; }
+
+.card-box {
+  background: #fff;
+  border: 1px solid #e8e8ed;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.table-admin { margin: 0; font-size: 14px; }
+.table-admin th { font-weight: 600; color: #6e6e73; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+.table-admin td { vertical-align: middle; }
+
+.thumb {
+  width: 48px; height: 48px; border-radius: 8px; object-fit: contain;
+  background: #f5f5f7; border: 1px solid #e8e8ed;
+}
+.thumb-empty { display: inline-flex; align-items: center; justify-content: center; color: #aeaeb2; font-size: 11px; }
+
+.badge-status { font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; display: inline-block; white-space: nowrap; }
+.st-available { background: #e3f6e8; color: #1a7f37; }
+.st-reserved  { background: #fff4d6; color: #9a6700; }
+.st-sold      { background: #e8e8ed; color: #3a3a3c; }
+.st-hidden    { background: #fde7e9; color: #b42318; }
+
+.muted { color: #6e6e73; font-size: 13px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.empty { padding: 32px; text-align: center; color: #8e8e93; }
+
+.form-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+
+.box-title { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f;
+  border-radius: 999px; padding: 4px 12px; font-size: 13px;
+}
+.chip:hover { border-color: #0071e3; }
+.chip.on { background: #0071e3; border-color: #0071e3; color: #fff; }
+
+.swatch {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.15); vertical-align: middle; flex-shrink: 0;
+}
+.swatch.lg { width: 18px; height: 18px; margin-right: 3px; }
+.swatch.xl { width: 32px; height: 32px; }
+
+.tag {
+  display: inline-block; background: #f5f5f7; border: 1px solid #e8e8ed; border-radius: 6px;
+  padding: 1px 6px; font-size: 12px; margin: 1px 3px 1px 0;
+}
+

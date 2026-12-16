@@ -1,0 +1,24 @@
+<div class="deck" [class.spread]="spread">
+  <button type="button" class="card" *ngFor="let src of images; let i = index"
+    [class.hidden-card]="depth(i) > 3"
+    [class.out-left]="leaving < 0 && depth(i) === 0"
+    [class.out-right]="leaving > 0 && depth(i) === 0"
+    [style.--d]="depth(i)"
+    [style.z-index]="images.length - depth(i)"
+    [attr.tabindex]="depth(i) === 0 ? 0 : -1"
+    [attr.aria-hidden]="depth(i) !== 0"
+    [attr.aria-label]="cardLabel"
+    (pointerdown)="onDown($event, i)" (pointerup)="onUp()" (pointercancel)="onUp(true)" (click)="onClick(i)">
+    <img [src]="src" alt="" draggable="false" />
+  </button>
+</div>
+
+<div class="controls">
+  <button type="button" aria-label="Ảnh trước" (click)="prev()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <span>Vuốt để xem tiếp</span>
+  <button type="button" aria-label="Ảnh sau" (click)="next()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</div>

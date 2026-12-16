@@ -1,8 +1,5 @@
-<div class="left-bar">
-    <div class="menu-item" [routerLink]="['/cart-to-payment/cart']" routerLinkActive="active">Giỏ hàng</div>
-    <hr>
-    <div class="menu-item" [routerLink]="['/cart-to-payment/order']" routerLinkActive="active">Đặt hàng</div>
-    <hr>
-    <div class="menu-item" [routerLink]="['/cart-to-payment/payment']" routerLinkActive="active">Thanh toán</div>
-  </div>
-  
+<nav class="steps" aria-label="Các bước mua hàng">
+  <a class="step" routerLink="/cart-to-payment/cart" routerLinkActive="active"><span>1</span>Giỏ hàng</a>
+  <a class="step" routerLink="/cart-to-payment/order" routerLinkActive="active"><span>2</span>Đặt hàng</a>
+  <a class="step" routerLink="/cart-to-payment/payment" routerLinkActive="active"><span>3</span>Thanh toán</a>
+</nav>

@@ -1,0 +1,134 @@
+<div class="page-head">
+  <div>
+    <h1>Đời máy & Màu sắc</h1>
+    <p>Cấu hình sẵn để đăng iPhone nhanh: chọn đời máy là tự có dung lượng & màu tương ứng</p>
+  </div>
+  <button class="btn btn-primary" (click)="newModel()" *ngIf="!editingModel">+ Thêm đời máy</button>
+</div>
+
+<!-- Form đời máy -->
+<div class="card-box mb-3" *ngIf="editingModel as m">
+  <h2 class="box-title">{{ m.id ? 'Sửa ' + m.name : 'Thêm đời máy' }}</h2>
+  <div class="row g-3">
+    <div class="col-md-5">
+      <label class="form-label">Tên đời máy *</label>
+      <input class="form-control" [(ngModel)]="m.name" name="mName" placeholder="VD: iPhone 16 Pro Max">
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label">Thế hệ</label>
+      <input class="form-control" [(ngModel)]="m.generation" name="mGen" placeholder="VD: 16, SE">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label">Năm ra mắt</label>
+      <input class="form-control" type="number" [(ngModel)]="m.releaseYear" name="mYear">
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" id="mActive" [(ngModel)]="m.isActive" name="mActive">
+        <label class="form-check-label" for="mActive">Đang kinh doanh</label>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Dung lượng có bán *</label>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <button *ngFor="let s of storageOptions" type="button" class="chip"
+                [class.on]="m.storages.includes(s)" (click)="toggleIn(m.storages, s)">{{ s }}</button>
+        <div class="input-group input-group-sm" style="width:170px">
+          <input class="form-control" [(ngModel)]="customStorage" name="customStorage" placeholder="Khác..." (keyup.enter)="addCustomStorage()">
+          <button class="btn btn-outline-secondary" (click)="addCustomStorage()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Màu có của đời này * <span class="muted fw-normal">({{ m.colorIds.length }} màu)</span></label>
+      <div class="d-flex flex-wrap gap-2">
+        <button *ngFor="let c of colors" type="button" class="chip"
+                [class.on]="m.colorIds.includes(c.id)" (click)="toggleIn(m.colorIds, c.id)">
+          <span class="swatch" [style.background]="c.hex"></span>{{ c.name }}
+        </button>
+      </div>
+      <div class="muted mt-1">Thiếu màu? Thêm ở bảng "Màu sắc" bên dưới.</div>
+    </div>
+
+    <div class="col-12 d-flex align-items-center gap-2">
+      <span class="text-danger small flex-grow-1">{{ modelError }}</span>
+      <button class="btn btn-light" (click)="editingModel = null">Huỷ</button>
+      <button class="btn btn-primary" (click)="saveModel()">Lưu đời máy</button>
+    </div>
+  </div>
+</div>
+
+<!-- Danh sách đời máy -->
+<div class="card-box p-0 mb-4">
+  <div class="table-responsive">
+    <table class="table table-admin">
+      <thead>
+        <tr>
+          <th class="ps-3">Đời máy</th><th>Thế hệ</th><th>Năm</th><th>Dung lượng</th><th>Màu</th>
+          <th class="text-center">Số SP</th><th class="text-center">Kinh doanh</th><th class="pe-3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of models" [class.dim]="!m.isActive">
+          <td class="ps-3 fw-semibold">{{ m.name }}</td>
+          <td>{{ m.generation }}</td>
+          <td>{{ m.releaseYear }}</td>
+          <td><span class="tag" *ngFor="let s of m.storages">{{ s }}</span></td>
+          <td>
+            <span *ngFor="let id of m.colorIds" class="swatch lg" [style.background]="colorMap.get(id)?.hex"
+                  [title]="colorMap.get(id)?.name"></span>
+          </td>
+          <td class="text-center">{{ modelCounts[m.id] }}</td>
+          <td class="text-center">
+            <div class="form-check form-switch d-inline-block m-0">
+              <input class="form-check-input" type="checkbox" [checked]="m.isActive" (change)="toggleActive(m)">
+            </div>
+          </td>
+          <td class="text-end pe-3 text-nowrap">
+            <button class="btn btn-sm btn-outline-primary me-1" (click)="editModel(m)">Sửa</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="removeModel(m)">Xoá</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Màu sắc -->
+<div class="page-head mb-2"><h2 class="fs-5 fw-bold m-0">Màu sắc</h2></div>
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card-box">
+      <h2 class="box-title">{{ editingColor.id ? 'Sửa màu' : 'Thêm màu' }}</h2>
+      <label class="form-label">Tên màu *</label>
+      <input class="form-control mb-3" [(ngModel)]="editingColor.name" name="cName" placeholder="VD: Titan sa mạc">
+      <label class="form-label">Mã màu *</label>
+      <div class="d-flex gap-2 mb-3">
+        <input type="color" class="form-control form-control-color" [(ngModel)]="editingColor.hex" name="cPicker">
+        <input class="form-control mono" [(ngModel)]="editingColor.hex" name="cHex" placeholder="#RRGGBB">
+      </div>
+      <div class="text-danger small mb-2" *ngIf="colorError">{{ colorError }}</div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="saveColor()">{{ editingColor.id ? 'Cập nhật' : 'Thêm màu' }}</button>
+        <button class="btn btn-light" *ngIf="editingColor.id" (click)="resetColor()">Huỷ</button>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card-box">
+      <div class="color-grid">
+        <div class="color-item" *ngFor="let c of colors">
+          <span class="swatch xl" [style.background]="c.hex"></span>
+          <div class="flex-grow-1 min-w-0">
+            <div class="fw-semibold text-truncate">{{ c.name }}</div>
+            <div class="muted mono">{{ c.hex }} · {{ colorCounts[c.id] }} SP</div>
+          </div>
+          <button class="btn btn-sm btn-link p-0 me-2" (click)="editColor(c)">Sửa</button>
+          <button class="btn btn-sm btn-link text-danger p-0" (click)="removeColor(c)">Xoá</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

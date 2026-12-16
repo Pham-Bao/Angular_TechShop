@@ -7,10 +7,15 @@ type PaymentMethod = 'cod' | 'bank' | 'card';
 @Component({
   selector: 'app-payment-page',
   templateUrl: './payment-page.component.html',
-  styleUrls: ['./payment-page.component.css']
+  styleUrls: ['../checkout-shared.css', './payment-page.component.css']
 })
 export class PaymentPageComponent {
   items: CartItem[] = [];
+  methods: { key: PaymentMethod; label: string }[] = [
+    { key: 'cod', label: 'Thanh toán khi nhận hàng (COD)' },
+    { key: 'bank', label: 'Chuyển khoản ngân hàng' },
+    { key: 'card', label: 'Thẻ tín dụng / ghi nợ' }
+  ];
   paymentMethod: PaymentMethod = 'cod';
   orderPlaced = false;
 

@@ -1,21 +1,10 @@
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #000;
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
 .hero-section {
     text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: calc(100vh - 100px);
+    padding: 40px 0;
 }
 
 .content {
@@ -71,6 +60,11 @@ body {
 }
 
 @media (max-width: 768px) {
+    .hero-section {
+        min-height: 0;
+        padding: 64px 16px;
+    }
+
     .content h1 {
         font-size: 1.5rem;
     }
