@@ -41,7 +41,7 @@ h1 {
 /* Ảnh đứng yên khi cuộn phần tùy chọn */
 .gallery {
   position: sticky;
-  top: 24px;
+  top: calc(var(--nav-h) + 24px);
   display: flex;
   align-items: center;
   justify-content: center;

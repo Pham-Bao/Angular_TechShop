@@ -1,18 +1,20 @@
 .product-navigation-container {
   display: flex;
-  background-color: rgba(29, 29, 29, 0.85); /* Màu nền với độ trong suốt */
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   position: fixed;
   top: -100px; /* Bắt đầu ở phía trên màn hình */
   width: 100%;
   height: 52px;
-  z-index: 1000;
+  z-index: 99; /* nằm dưới thanh menu chính */
   border-bottom: 1px solid #444444;
   transition: top 0.3s ease-in-out, opacity 0.3s ease-in-out; /* Thêm chuyển đổi mượt mà */
   opacity: 0; /* Bắt đầu với độ trong suốt */
 }
 
 .product-navigation-container.visible {
-  top: 0; /* Khi hiển thị, đặt vị trí lên trên cùng */
+  top: var(--nav-h); /* Khi hiển thị, nằm ngay dưới thanh menu chính */
   opacity: 1; /* Đặt độ trong suốt thành hoàn toàn hiển thị */
 }
   .product-title h5 {

@@ -1,11 +1,19 @@
+/* Cố định khi cuộn; --nav-* khai báo trong styles.css */
+:host {
+  display: block;
+  position: sticky;
+  top: calc(var(--nav-h) - var(--nav-top-h) - var(--nav-tabs-h));
+  z-index: 100;
+}
+
 /* ===== Navbar nền đen ===== */
 .navbar {
   /* Ghi đè .navbar của Bootstrap (display:flex; flex-wrap:wrap; padding) */
   display: block;
   padding: 0;
-  position: relative;
-  z-index: 100;
-  background: #000;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: #fff;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -19,6 +27,7 @@
 /* ---------- Hàng trên ---------- */
 .nav-top {
   width: 100%;
+  height: var(--nav-top-h);
   max-width: 1200px;
   margin: 0 auto;
   padding: 14px 20px 8px;
@@ -117,7 +126,7 @@
 
 .action-text small {
   font-size: 11px;
-  color: #a1a1a6;
+  color: #d1d1d6;
 }
 
 .action-text strong {
@@ -141,6 +150,7 @@
 /* ---------- Hàng dưới ---------- */
 .nav-bottom {
   width: 100%;
+  height: var(--nav-tabs-h);
   max-width: 1200px;
   margin: 0 auto;
   padding: 6px 20px 8px;
@@ -179,7 +189,7 @@
 
 .nav-categories li a:hover,
 .nav-categories li.active a {
-  background: #2a2a2a;
+  background: rgba(255, 255, 255, 0.17);
 }
 
 

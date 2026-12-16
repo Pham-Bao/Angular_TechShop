@@ -6,7 +6,7 @@
       <div class="slide" *ngFor="let g of groups; let i = index" [class.on]="i === slide">
         <p class="headline">{{ g.headline[0] }} <span>{{ g.headline[1] }}</span></p>
         <p class="lead">{{ g.summary }}</p>
-        <button type="button" (click)="showDetail(g.key, i)">Xem {{ g.items.length }} dịch vụ</button>
+        <button type="button" (click)="showDetail(g.key)">Xem {{ g.items.length }} dịch vụ</button>
       </div>
     </div>
   </div>
@@ -15,15 +15,16 @@
 </section>
 
 <section class="block">
-  <h2>Bạn đang cần gì?</h2>
+  <h2 class="label">Các dịch vụ</h2>
   <div class="cards">
-    <article class="card-item" *ngFor="let g of groups; let i = index">
-      <img [src]="'assets/img/services/' + g.key + '.webp'" alt="" loading="lazy" />
-      <div class="card-text">
-        <h3>{{ g.title }}</h3>
-        <p>{{ g.summary }}</p>
-        <button type="button" (click)="showDetail(g.key, i)">Xem {{ g.items.length }} dịch vụ</button>
-      </div>
+    <article class="card-item" *ngFor="let g of groups">
+      <h3>{{ g.title }}</h3>
+      <p>{{ g.summary }}</p>
+      <p class="note">{{ g.note }}</p>
+      <ul>
+        <li *ngFor="let p of g.points">{{ p }}</li>
+      </ul>
+      <button type="button" [attr.aria-label]="'Xem chi tiết ' + g.title" (click)="showDetail(g.key)">Xem chi tiết</button>
     </article>
   </div>
 </section>

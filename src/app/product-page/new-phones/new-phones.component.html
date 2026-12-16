@@ -1,0 +1,166 @@
+<header class="top">
+  <div>
+    <span class="label">iPhone mới</span>
+    <h1>Chọn đúng <em>chiếc iPhone</em><br />bạn đang tìm.</h1>
+    <p>Từ iPhone 18 Pro Max màu đỏ Burgundy đến những đời dễ mua hơn. Bấm vào từng máy để xem màu, dung lượng và giá.</p>
+    <div class="actions">
+      <button type="button" class="pill" (click)="open('iPhone 18 Pro', 1)">Xem iPhone 18 Pro Max</button>
+      <a class="more" [href]="zalo" target="_blank" rel="noopener">Nhờ shop tư vấn</a>
+    </div>
+  </div>
+  <img src="assets/img/phones/banner-18-pro-max.webp" alt="iPhone 18 Pro Max màu đỏ Burgundy" />
+</header>
+
+<nav class="jump" aria-label="Các phần trong trang">
+  <button type="button" (click)="jump(lineup)">Tất cả phiên bản</button>
+  <button type="button" (click)="jump(extras)">Phụ kiện</button>
+  <button type="button" (click)="jump(saving)">Cách mua tiết kiệm</button>
+  <button type="button" (click)="jump(service)">Dịch vụ của shop</button>
+</nav>
+
+<!-- Mọi phiên bản -->
+<section #lineup>
+  <h2 *ngIf="!keyword"><b>Mọi phiên bản.</b> Hãy chọn mẫu bạn thích.</h2>
+  <h2 *ngIf="keyword" aria-live="polite">
+    <b>{{ shown.length ? 'Kết quả cho' : 'Chưa có mẫu nào khớp với' }} “{{ keyword }}”.</b>
+    <button type="button" class="more" (click)="clearSearch()">Xem tất cả iPhone</button>
+  </h2>
+
+  <div class="track" #phones (scroll)="onCards()">
+    <article class="card phone" *ngFor="let l of shown" (click)="open(l.name)">
+      <span class="new">{{ l.isNew ? 'Mới' : '' }}</span>
+      <h3>{{ l.title || l.name }}</h3>
+      <img *ngIf="l.card" [src]="l.card" alt="" draggable="false" />
+      <img *ngIf="!l.card" class="cutout" [src]="l.versions[0].colors[0].image" alt="" draggable="false" />
+      <div class="swatches">
+        <i *ngFor="let c of l.versions[0].colors" [style.background]="c.hex" [title]="c.name"></i>
+      </div>
+      <div class="foot" *ngIf="cheapest(l) as o">
+        <p>Từ {{ o.price | number }}đ<s *ngIf="o.originalPrice">{{ o.originalPrice | number }}đ</s></p>
+        <button type="button" class="pill" [attr.aria-label]="'Mua ' + l.name" (click)="$event.stopPropagation(); open(l.name)">Mua</button>
+      </div>
+    </article>
+  </div>
+  <ng-container *ngTemplateOutlet="arrows; context: { $implicit: phones }"></ng-container>
+</section>
+
+<!-- Phụ kiện -->
+<section #extras>
+  <h2><b>Phụ kiện.</b> Chọn món hợp với máy.</h2>
+  <div class="track" #acc (scroll)="onCards()">
+    <a class="card promo pink" routerLink="/phu-kien">
+      <small>Ốp lưng</small>
+      <h3>Mỗi ngày một màu khác.</h3>
+      <img src="assets/img/accessories/op-mau-tach-nen.webp" alt="" loading="lazy" draggable="false" />
+    </a>
+    <a class="card item" *ngFor="let a of accessories" routerLink="/phu-kien">
+      <img [src]="a.image" alt="" loading="lazy" draggable="false" />
+      <h3>{{ a.name }}</h3>
+      <p>{{ a.text }}</p>
+      <ng-container *ngTemplateOutlet="go"></ng-container>
+    </a>
+  </div>
+  <ng-container *ngTemplateOutlet="arrows; context: { $implicit: acc }"></ng-container>
+</section>
+
+<!-- Cách mua tiết kiệm -->
+<section #saving>
+  <h2><b>Những cách mua tiết kiệm.</b> Ngay tại MiniPhone.</h2>
+  <div class="track" #save (scroll)="onCards()">
+    <a class="card wide" routerLink="/may-cu">
+      <small>Máy cũ</small>
+      <h3>iPhone cũ, ghi rõ ngoại hình, pin và bảo hành.</h3>
+      <img class="full" src="assets/img/services/mua-ban-doc.webp" alt="" loading="lazy" draggable="false" />
+      <ng-container *ngTemplateOutlet="go"></ng-container>
+    </a>
+    <a class="card wide" routerLink="/dich-vu">
+      <small>Trả góp</small>
+      <h3>Mua trả góp, lãi suất 0% theo chương trình.</h3>
+      <img class="peek" src="assets/img/phones/card-18-pro.webp" alt="" loading="lazy" draggable="false" />
+      <ng-container *ngTemplateOutlet="go"></ng-container>
+    </a>
+    <a class="card wide" routerLink="/dich-vu">
+      <small>Ký gửi</small>
+      <h3>Gửi máy cũ lại, shop tìm khách mua giúp bạn.</h3>
+      <img class="peek" src="assets/img/phones/card-16.webp" alt="" loading="lazy" draggable="false" />
+      <ng-container *ngTemplateOutlet="go"></ng-container>
+    </a>
+  </div>
+  <ng-container *ngTemplateOutlet="arrows; context: { $implicit: save }"></ng-container>
+</section>
+
+<!-- Dịch vụ -->
+<section #service>
+  <h2><b>Chỉ có tại MiniPhone.</b> Dịch vụ trọn gói.</h2>
+  <div class="track" #serve (scroll)="onCards()">
+    <a class="card promo blue" routerLink="/dich-vu">
+      <small>Giao nhận</small>
+      <h3>Giao máy tận nhà hoặc gửi liên tỉnh.</h3>
+      <img src="assets/img/services/giao-nhan-doc.webp" alt="Túi giấy MiniPhone bên cạnh một chú chó nhỏ" loading="lazy" draggable="false" />
+    </a>
+    <div class="stack">
+      <a class="card plum" routerLink="/dich-vu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h6v14h-6zM14.5 5h6v14h-6zM10.8 10.5h2.4M10.8 13.5h2.4" /></svg>
+        <h3>Chuyển ảnh, danh bạ từ máy cũ sang máy mới.</h3>
+      </a>
+      <a class="card lilac" routerLink="/dich-vu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 2.8v5.4c0 4.6-3 8-7.5 9.8-4.5-1.8-7.5-5.2-7.5-9.8V5.8zM8.8 12l2.3 2.3 4.2-4.5" /></svg>
+        <h3>Hết bảo hành vẫn sửa, chi phí ưu đãi.</h3>
+      </a>
+    </div>
+    <a class="card promo sand" routerLink="/dich-vu">
+      <small>Sửa chữa</small>
+      <h3>Báo giá trước, bạn đồng ý rồi mới sửa.</h3>
+      <img src="assets/img/services/sua-chua-doc.webp" alt="Thợ của shop đang sửa máy" loading="lazy" draggable="false" />
+    </a>
+    <a class="card promo dark" routerLink="/chi-an-khach-hang">
+      <small>Khách hàng</small>
+      <h3>Xem những người đã mua máy ở shop.</h3>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-3.6 3-5.7 6.5-5.7s6.1 2.1 6.5 5.7M16 11.2a3 3 0 0 0 0-6M18 14.7c2 .7 3.3 2.5 3.5 5.3" /></svg>
+    </a>
+  </div>
+  <ng-container *ngTemplateOutlet="arrows; context: { $implicit: serve }"></ng-container>
+</section>
+
+<ng-template #go><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" /></svg></span></ng-template>
+
+<ng-template #arrows let-track>
+  <div class="arrows" [class.none]="atStart(track) && atEnd(track)">
+    <button type="button" aria-label="Lùi lại" [disabled]="atStart(track)" (click)="move(track, -1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" /></svg></button>
+    <button type="button" aria-label="Xem tiếp" [disabled]="atEnd(track)" (click)="move(track, 1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5" /></svg></button>
+  </div>
+</ng-template>
+
+<!-- Bảng chọn mua: phiên bản, màu, dung lượng. Bấm ra ngoài hoặc phím Esc để đóng -->
+<dialog #sheet aria-labelledby="sheet-title" (click)="$event.target === sheet && close()">
+  <div class="sheet" *ngIf="picked as p">
+    <button type="button" class="x" aria-label="Đóng" (click)="close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+    <div class="view"><img [src]="p.color.image" [alt]="p.version.name + ' màu ' + p.color.name" /></div>
+    <div class="choose">
+      <h2 id="sheet-title">{{ p.version.name }}</h2>
+
+      <ng-container *ngIf="p.line.versions.length > 1">
+        <h3>Phiên bản</h3>
+        <div class="choices">
+          <button type="button" *ngFor="let v of p.line.versions" [class.on]="v === p.version" [attr.aria-pressed]="v === p.version" (click)="pickVersion(p.line, v)">{{ v.name }}</button>
+        </div>
+      </ng-container>
+
+      <h3>Màu <span>{{ p.color.name }}</span></h3>
+      <div class="colors">
+        <button type="button" *ngFor="let c of p.version.colors" [class.on]="c === p.color" [attr.aria-pressed]="c === p.color" [attr.aria-label]="c.name" (click)="p.color = c"><i [style.background]="c.hex"></i></button>
+      </div>
+
+      <h3>Dung lượng</h3>
+      <div class="choices">
+        <button type="button" *ngFor="let o of p.version.options" [class.on]="o === p.option" [attr.aria-pressed]="o === p.option" (click)="p.option = o">{{ o.storage }}</button>
+      </div>
+
+      <p class="total">{{ p.option.price | number }}đ <s *ngIf="p.option.originalPrice">{{ p.option.originalPrice | number }}đ</s><span *ngIf="p.option.inStock">Sẵn hàng</span></p>
+      <div class="actions">
+        <button type="button" class="pill" (click)="buy()">Thêm vào giỏ</button>
+        <a class="more" [href]="zalo" target="_blank" rel="noopener">Hỏi Zalo</a>
+      </div>
+    </div>
+  </div>
+</dialog>

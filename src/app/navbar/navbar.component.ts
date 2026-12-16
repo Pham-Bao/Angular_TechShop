@@ -20,10 +20,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
   categories: { title: string; route: string }[] = [
     { title: 'Trang chủ', route: '/home-page' },
     { title: 'iPhone', route: '/product-page' },
-    { title: 'Phụ kiện', route: '/product-page' },
+    { title: 'Máy cũ', route: '/may-cu' },
+    { title: 'Phụ kiện', route: '/phu-kien' },
     { title: 'Dịch vụ', route: '/dich-vu' },
-    { title: 'Khách hàng', route: '/chi-an-khach-hang' },
-    { title: 'Về shop', route: '/home-page' }
+    { title: 'Khách hàng', route: '/chi-an-khach-hang' }
   ];
 
   activeBgLeft = '0px';
@@ -46,7 +46,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   private syncActiveWithUrl(url: string) {
     const path = url.split(/[?#]/)[0];
-    // Giữ mục vừa bấm nếu nó dẫn đúng tới trang này (vd: "Phụ kiện" và "iPhone" chung một trang)
+    // Giữ mục vừa bấm nếu nó dẫn đúng tới trang này
     const current = this.categories.find(c => c.title === this.activeCategory);
     if (current?.route === path) return;
     const match = this.categories.find(c => c.route === path);

@@ -1,0 +1,72 @@
+<section class="top">
+  <h1>iPhone cũ</h1>
+  <p>Mỗi máy đều ghi rõ ngoại hình, pin và thời gian bảo hành.</p>
+</section>
+
+<section class="shop">
+  <div class="lines">
+    <button type="button" [class.on]="!line" [attr.aria-pressed]="!line" (click)="setLine('')">Tất cả</button>
+    <button type="button" *ngFor="let l of lines" [class.on]="l === line" [attr.aria-pressed]="l === line" (click)="setLine(l)">iPhone {{ l }}</button>
+  </div>
+
+  <div class="bar">
+    <span aria-live="polite">{{ shown.length }} máy</span>
+    <label>Ngoại hình
+      <select [value]="grade" (change)="setGrade($any($event.target).value)">
+        <option value="">Tất cả</option>
+        <option *ngFor="let g of grades" [value]="g.key">{{ g.title }} {{ g.percent }}</option>
+      </select>
+    </label>
+    <label>Sắp xếp
+      <select [value]="sort" (change)="setSort($any($event.target).value)">
+        <option *ngFor="let s of sorts" [value]="s.key">{{ s.title }}</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="empty" *ngIf="!shown.length">
+    Chưa có máy nào hợp với lựa chọn này.
+    <button type="button" (click)="clear()">Xem tất cả máy</button>
+  </p>
+
+  <div class="grid" [style.--rest4]="rest(4)" [style.--rest3]="rest(3)" [style.--rest2]="rest(2)">
+    <a class="phone" *ngFor="let p of shown" [class.reserved]="p.reserved" [href]="zalo" target="_blank" rel="noopener">
+      <span class="badges">
+        <span class="off" *ngIf="p.discount">Giảm {{ p.discount }}%</span>
+        <span class="held" *ngIf="p.reserved">Đã cọc</span>
+      </span>
+      <img *ngIf="p.image" [src]="p.image" [alt]="p.name + ' ' + p.color" loading="lazy" />
+      <h3>{{ p.name }} {{ p.storage }}</h3>
+      <p class="look">{{ p.color }}<ng-container *ngIf="p.version">, {{ p.version }}</ng-container></p>
+      <ul>
+        <li>Đẹp {{ percent(p.grade) }}</li>
+        <li *ngIf="p.battery">Pin {{ p.battery }}%</li>
+        <li *ngIf="p.warranty">Bảo hành {{ p.warranty }} tháng</li>
+      </ul>
+      <p class="price">
+        <b>{{ p.price ? (p.price | number) + 'đ' : 'Liên hệ báo giá' }}</b>
+        <s *ngIf="p.originalPrice">{{ p.originalPrice | number }}đ</s>
+      </p>
+      <p class="code">Mã {{ p.code }} <span>Hỏi qua Zalo</span></p>
+    </a>
+
+    <a class="sell" routerLink="/dich-vu">
+      <img src="assets/img/services/mua-ban-doc.webp" alt="" loading="lazy" />
+      <span>
+        <strong>Bạn có iPhone cần bán?</strong>
+        <em>Xem dịch vụ mua bán</em>
+      </span>
+    </a>
+  </div>
+</section>
+
+<section class="grades">
+  <h2>Ngoại hình máy nghĩa là gì?</h2>
+  <div>
+    <article *ngFor="let g of grades">
+      <b>{{ g.percent }}</b>
+      <h3>{{ g.title }}</h3>
+      <p>{{ g.text }}</p>
+    </article>
+  </div>
+</section>

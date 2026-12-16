@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 
 interface FooterColumn {
   key: string;
@@ -19,7 +18,7 @@ export class FooterComponent {
       title: 'Loại dịch vụ',
       links: [
         { label: 'Điện thoại', route: '/product-page' },
-        { label: 'Phụ kiện', route: '/product-page' },
+        { label: 'Phụ kiện', route: '/phu-kien' },
         { label: 'Laptop' },
         { label: 'iPad' },
         { label: 'Sửa chữa', route: '/dich-vu' },
@@ -43,13 +42,6 @@ export class FooterComponent {
 
   // Chỉ có tác dụng trên điện thoại; màn hình lớn luôn mở sẵn
   expandedSections: { [key: string]: boolean } = {};
-
-  constructor(private router: Router) {}
-
-  // Ẩn form đánh giá trong luồng mua hàng để khách tập trung thanh toán
-  get isCheckout(): boolean {
-    return this.router.url.startsWith('/cart-to-payment');
-  }
 
   toggleSection(section: string) {
     this.expandedSections[section] = !this.expandedSections[section];

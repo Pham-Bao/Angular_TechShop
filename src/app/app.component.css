@@ -1,5 +1,6 @@
 .bgr {
   width: 100%;
   min-height: 100vh;
-  background-color: #f5f5f7;
+  /* Dải đen sau thanh menu kính mờ, để đầu trang menu vẫn đen hẳn */
+  background: linear-gradient(#000, #000) 0 0 / 100% calc(var(--nav-top-h) + var(--nav-tabs-h)) no-repeat #f5f5f7;
 }

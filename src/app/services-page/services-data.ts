@@ -3,6 +3,8 @@ export interface ServiceGroup {
   title: string;
   headline: [string, string]; // tiêu đề trên banner, phần sau có màu cam
   summary: string;
+  note: string; // dòng nổi bật trên thẻ, thay bằng giá khi có
+  points: string[]; // các ý chính trên thẻ
   items: { name: string; text: string }[];
 }
 
@@ -12,6 +14,8 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     headline: ['Mua bán iPhone', 'cũ, mới, trả góp.'],
     title: 'Mua bán iPhone',
     summary: 'Mua, bán, ký gửi và trả góp iPhone cũ, mới. Được tư vấn và kiểm tra máy trước khi xuống tiền.',
+    note: 'Có hỗ trợ trả góp',
+    points: ['iPhone cũ và mới', 'Nhận ký gửi điện thoại', 'Xem máy trước khi mua'],
     items: [
       { name: 'Mua bán iPhone cũ, mới giá tốt', text: 'Đa dạng dòng máy, dung lượng, màu sắc và phân khúc giá.' },
       { name: 'Mua bán iPhone trả góp', text: 'Hỗ trợ mua máy trả góp, lãi suất 0% theo chương trình và điều kiện áp dụng.' },
@@ -23,8 +27,10 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     key: 'sua-chua',
     headline: ['Bảo hành, sửa chữa', 'kể cả khi hết hạn.'],
-    title: 'Bảo hành và sửa chữa',
+    title: 'Bảo hành, sửa chữa',
     summary: 'Bảo hành toàn bộ máy bán ra, sửa phần cứng, phần mềm và hỗ trợ tiếp khi đã hết bảo hành.',
+    note: 'Vệ sinh miễn phí',
+    points: ['Bảo hành mọi máy bán', 'Sửa cả sau bảo hành', 'Báo giá trước khi sửa'],
     items: [
       { name: 'Bảo hành toàn bộ máy bán ra', text: 'Áp dụng theo chính sách bảo hành và điều kiện cụ thể của từng sản phẩm.' },
       { name: 'Hỗ trợ kỹ thuật sau bán hàng', text: 'Đồng hành cùng khách hàng trong quá trình sử dụng iPhone.' },
@@ -41,6 +47,8 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     headline: ['Phụ kiện iPhone', 'hợp đúng dòng máy.'],
     title: 'Phụ kiện',
     summary: 'Sạc, ốp lưng, cường lực, tai nghe và đồ MagSafe hợp với đúng dòng iPhone bạn đang dùng.',
+    note: 'Nhiều mức giá',
+    points: ['Sạc, cáp, pin dự phòng', 'Ốp lưng, kính cường lực', 'Tai nghe, đồ MagSafe'],
     items: [
       { name: 'Củ sạc và cáp sạc', text: 'Tư vấn phụ kiện phù hợp với từng dòng iPhone.' },
       { name: 'Ốp lưng và bao da', text: 'Nhiều mẫu mã, phong cách và mức giá.' },
@@ -56,6 +64,8 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     headline: ['Cài đặt máy mới,', 'chuyển dữ liệu.'],
     title: 'Cài đặt và dữ liệu',
     summary: 'Cài máy mới, chuyển dữ liệu, sao lưu, cập nhật iOS và bảo mật tài khoản.',
+    note: 'Liên hệ báo giá',
+    points: ['Chuyển sang máy mới', 'Sao lưu, khôi phục', 'Apple ID chính chủ'],
     items: [
       { name: 'Cài đặt iPhone mới', text: 'Hỗ trợ thiết lập ban đầu và các chức năng cơ bản.' },
       { name: 'Chuyển dữ liệu iPhone', text: 'Chuyển danh bạ, ảnh, video và dữ liệu từ máy cũ sang máy mới.' },
@@ -73,6 +83,8 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     headline: ['Giao nhận máy', 'tận nơi.'],
     title: 'Giao nhận tận nơi',
     summary: 'Giao máy tận nhà, gửi liên tỉnh, nhận máy sửa và giao trả theo lịch hẹn.',
+    note: 'Liên hệ báo giá',
+    points: ['Giao nhà, gửi liên tỉnh', 'Nhận máy sửa tận nơi', 'Kiểm tra máy khi nhận'],
     items: [
       { name: 'Giao iPhone tận nhà', text: 'Giao máy đến địa chỉ khách hàng theo khu vực phục vụ.' },
       { name: 'Giao hàng liên tỉnh', text: 'Hỗ trợ gửi điện thoại qua đơn vị vận chuyển phù hợp.' },

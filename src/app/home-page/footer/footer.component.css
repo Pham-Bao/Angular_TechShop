@@ -3,13 +3,6 @@
   color: var(--text);
 }
 
-h2 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
 ul {
   list-style: none;
   margin: 0;
@@ -19,82 +12,6 @@ ul {
 a {
   color: inherit;
   text-decoration: none;
-}
-
-/* ---------- Đánh giá ---------- */
-.review {
-  max-width: 840px;
-  margin: 0 auto;
-  padding: 0 20px 72px;
-  text-align: center;
-}
-
-.review form { margin-top: 28px; }
-
-.review-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.review input,
-.review textarea {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--text);
-  font-size: 16px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.review textarea {
-  display: block;
-  height: 130px;
-  margin: 14px 0 22px;
-  resize: vertical;
-}
-
-.review input::placeholder,
-.review textarea::placeholder { color: var(--text-soft); }
-
-.review input:focus,
-.review textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
-}
-
-.review button,
-.signup-btn {
-  display: inline-block;
-  padding: 12px 26px;
-  border: none;
-  border-radius: 980px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 16px;
-  white-space: nowrap;
-  transition: background 0.2s;
-}
-
-.review button:hover,
-.signup-btn:hover { background: #0062c4; }
-
-/* ---------- Đăng ký nhận tin ---------- */
-.signup {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 40px var(--gutter);
-  background: #fff;
-}
-
-.signup p {
-  margin: 6px 0 0;
-  color: var(--text-soft);
 }
 
 /* ---------- Chân trang ---------- */
@@ -154,10 +71,6 @@ a {
 
 @media (max-width: 640px) {
   .footer { margin-top: 56px; }
-  h2 { font-size: 24px; }
-  .review { padding-bottom: 48px; }
-  .review-row { grid-template-columns: 1fr; }
-  .signup { flex-direction: column; align-items: flex-start; }
 
   /* Các cột gập lại, bấm tiêu đề để mở */
   .footer-main {

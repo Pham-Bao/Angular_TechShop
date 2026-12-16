@@ -22,7 +22,8 @@ export class ServicesPageComponent {
     this.openKey = this.openKey === key ? null : key;
   }
 
-  showDetail(key: string, index: number) {
+  showDetail(key: string) {
+    const index = this.groups.findIndex(g => g.key === key);
     const wasOpen = this.openKey === key;
     this.openKey = key;
     // Chờ nhóm cũ đóng xong rồi mới cuộn, để dừng đúng chỗ

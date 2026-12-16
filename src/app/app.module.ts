@@ -43,6 +43,9 @@ import { TitanComponent } from './product-detail/titan/titan.component';
 import { BuyProductComponent } from './buy-product/buy-product.component';
 import { ProductOptionComponent } from './buy-product/product-option/product-option.component';
 import { CustomerAppreciationComponent } from './customer-appreciation/customer-appreciation.component';
+import { AccessoriesPageComponent } from './accessories-page/accessories-page.component';
+import { UsedPhonesPageComponent } from './used-phones-page/used-phones-page.component';
+import { NewPhonesComponent } from './product-page/new-phones/new-phones.component';
 import { ServicesPageComponent } from './services-page/services-page.component';
 import { PhotoDeckComponent } from './customer-appreciation/photo-deck/photo-deck.component';
 import { ProductNotificationModalComponent } from './modal/components/product-notification-modal/product-notification-modal.component';
@@ -57,6 +60,9 @@ registerLocaleData(localeVi);
     CustomerAppreciationComponent,
     PhotoDeckComponent,
     ServicesPageComponent,
+    AccessoriesPageComponent,
+    UsedPhonesPageComponent,
+    NewPhonesComponent,
     AppComponent,
     NavbarComponent,
     HomeComponent,

@@ -1,25 +1,4 @@
 <div class="footer">
-  <section class="review" *ngIf="!isCheckout">
-    <h2>Đánh giá của bạn về shop</h2>
-    <form action="#">
-      <div class="review-row">
-        <input type="text" placeholder="Tên của bạn" aria-label="Tên của bạn" autocomplete="name" />
-        <input type="email" placeholder="Email" aria-label="Email" autocomplete="email" />
-        <input type="tel" placeholder="Số điện thoại" aria-label="Số điện thoại" autocomplete="tel" />
-      </div>
-      <textarea placeholder="Chia sẻ cảm nhận của bạn..." aria-label="Nội dung đánh giá"></textarea>
-      <button type="submit">Gửi đánh giá</button>
-    </form>
-  </section>
-
-  <section class="signup" *ngIf="!isCheckout">
-    <div>
-      <h2>Nhận thông tin từ MiniPhone</h2>
-      <p>Thông tin sản phẩm mới nhất và chương trình khuyến mãi.</p>
-    </div>
-    <a class="signup-btn" href="https://zalo.me/0944806416" target="_blank" rel="noopener">Đăng ký qua Zalo</a>
-  </section>
-
   <footer class="footer-main">
     <div class="footer-brand">
       <a class="brand-name" routerLink="/home-page">MINIPHONE</a>

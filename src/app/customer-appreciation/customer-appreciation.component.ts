@@ -36,7 +36,8 @@ export class CustomerAppreciationComponent implements AfterViewChecked {
     this.tab = tab;
     this.refresh();
     // Đang ở giữa lưới ảnh thì đưa về đầu nhóm mới
-    const top = this.gallery.nativeElement.offsetTop - 72;
+    const navHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = this.gallery.nativeElement.offsetTop - 72 - navHeight;
     if (window.scrollY > top) window.scrollTo({ top });
     setTimeout(() => {
       const box = this.tabs.nativeElement;

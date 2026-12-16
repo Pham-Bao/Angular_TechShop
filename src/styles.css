@@ -6,6 +6,33 @@
   --line: #d2d2d7;
   --accent: #0071e3;
   --radius: 18px;
+  /* Thanh menu cố định: chiều cao hàng trên, hàng danh mục và phần luôn nhìn thấy khi cuộn */
+  --nav-top-h: 58px;
+  --nav-tabs-h: 58px;
+  --nav-h: calc(var(--nav-top-h) + var(--nav-tabs-h));
+  /* Kính mờ cho thanh menu */
+  --glass: rgba(0, 0, 0, 0.76);
+  --glass-blur: saturate(180%) blur(20px);
+}
+
+/* Màn hình nhỏ: khi cuộn chỉ giữ hàng danh mục để đỡ chiếm chỗ */
+@media (max-width: 992px) {
+  :root { --nav-top-h: 98px; --nav-h: var(--nav-tabs-h); }
+}
+
+@media (max-width: 576px) {
+  :root { --nav-top-h: 92px; --nav-tabs-h: 52px; }
+}
+
+/* Cuộn tới một mục thì mục đó không bị thanh menu che */
+html { scroll-padding-top: var(--nav-h); }
+
+/* Bootstrap bật cuộn mượt toàn trang, làm trang mới mở bị trượt từ giữa lên đầu */
+html:root { scroll-behavior: auto; }
+
+/* Khối chưa cuộn tới, xem scroll-reveal.service.ts */
+@media screen {
+  .reveal-wait { opacity: 0 !important; }
 }
 
 /* Khoá cuộn trang phía sau khi đang xem ảnh lớn */
