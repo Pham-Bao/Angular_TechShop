@@ -145,5 +145,6 @@ h1 {
 @media (max-width: 900px) {
   .buy { padding-top: 36px; }
   .buy-body { grid-template-columns: 1fr; gap: 36px; }
-  .gallery { position: relative; top: 0; height: 380px; }
+  .gallery { position: relative; top: 0; height: 320px; }
+  .gallery img { height: 100%; max-width: 100%; }
 }

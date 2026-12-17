@@ -1,6 +1,7 @@
 :host {
   --warm: #ff8a3d;
   display: block;
+  margin-bottom: calc(var(--footer-gap) * -1);
   background: #f7f2ec;
   color: var(--text);
   font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
@@ -166,17 +167,15 @@ dd { font-size: 16px; line-height: 1.6; color: var(--text-soft); }
   .lead { font-size: 16px; }
   .block { padding-top: 52px; }
   .details { padding-bottom: 60px; }
-  .cards, .panel dl, .promise dl { grid-template-columns: 1fr; }
+  .panel dl { grid-template-columns: 1fr; }
+  /* Vuốt ngang, các hàng trong thẻ vẫn thẳng nhau nhờ subgrid */
+  .cards { grid-template: repeat(5, auto) / none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 0 12px; margin: 0 -20px; padding: 2px 20px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card-item { scroll-snap-align: start; }
+  .promise { padding-top: 52px; padding-bottom: 40px; }
+  .promise dl { grid-template-columns: 1fr; }
   .promise dl { gap: 24px; }
   .cta a { flex: 1 1 100%; text-align: center; }
 }
-
-/* Thẻ trượt nhẹ lên khi cuộn tới (trình duyệt mới) */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .card-item { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-  }
-}
-@keyframes rise { from { opacity: 0.2; transform: translateY(48px); } }
 
 @media (prefers-reduced-motion: reduce) { .slide, .panel, .v { transition: none !important; } }

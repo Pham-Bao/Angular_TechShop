@@ -12,7 +12,7 @@
         <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
         <path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
-      <input #searchInput type="text" placeholder="Bạn tìm gì..." (keyup.enter)="search(searchInput.value)">
+      <input #searchInput type="text" placeholder="Bạn tìm gì..." enterkeyhint="search" (keyup.enter)="search(searchInput.value)">
     </div>
 
     <div class="nav-actions">
@@ -63,7 +63,7 @@
 
   <!-- Hàng dưới: danh mục -->
   <div class="nav-bottom">
-    <ul class="nav-categories">
+    <ul class="nav-categories" #tabs>
       <li *ngFor="let category of categories" [class.active]="activeCategory === category.title">
         <a (click)="selectCategory(category)">{{ category.title }}</a>
       </li>

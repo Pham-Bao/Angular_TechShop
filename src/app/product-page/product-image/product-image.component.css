@@ -114,4 +114,8 @@
 @media (max-width: 768px) {
   .product-display { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
   .image-container img { height: 360px; }
+  .color-options { gap: 18px; }
+  .color-options button { width: 30px; height: 30px; }
+  .indicators button { box-sizing: content-box; border: 12px solid transparent; background-clip: padding-box; }
+  .indicators { gap: 0; margin-top: 12px; }
 }

@@ -32,8 +32,8 @@
     <span>Bấm biểu tượng tim trên ảnh để lưu lại đây.</span>
   </div>
 
-  <div class="masonry">
-    <div class="photo" *ngFor="let p of photos; trackBy: trackById">
+  <div class="masonry" *ngFor="let batch of batches | slice: 0 : shown; trackBy: trackByIndex">
+    <div class="photo" *ngFor="let p of batch; trackBy: trackById">
       <button type="button" class="photo-open" [attr.aria-label]="'Xem ảnh lớn: ' + groupLabel(p)" (click)="open(p)">
         <img loading="lazy" decoding="async" [attr.width]="p.w" [attr.height]="p.h"
           [src]="'assets/img/customers/thumb/' + p.id + '.webp'" alt="" />
@@ -44,6 +44,8 @@
       </button>
     </div>
   </div>
+
+  <button type="button" class="show-more" *ngIf="shown < batches.length" (click)="shown = shown + 1">Xem thêm ảnh</button>
 </section>
 
 <!-- Xem ảnh lớn -->

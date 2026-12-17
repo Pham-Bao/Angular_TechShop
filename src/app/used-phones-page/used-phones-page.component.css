@@ -1,4 +1,4 @@
-:host { --warm: #b64a00; display: block; background: #fff; color: var(--text); font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; }
+:host { --warm: #b64a00; display: block; margin-bottom: calc(var(--footer-gap) * -1); background: #fff; color: var(--text); font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; }
 
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
@@ -87,10 +87,14 @@ select { min-height: 44px; padding: 0 12px; border: 1px solid #d2d2d7; border-ra
   .phone img { height: 150px; }
   .phone h3 { font-size: 15px; }
   .price b { font-size: 17px; }
-  .badges { left: 12px; right: 12px; }
+  .badges { left: 12px; right: 12px; flex-wrap: wrap; }
   .code { flex-direction: column; gap: 2px; }
   .grades { padding: 48px var(--gutter); }
-  .grades div { grid-template-columns: 1fr; gap: 12px; }
+  .grades div { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+  .grades article { display: grid; grid-template-columns: 74px 1fr; align-items: center; padding: 18px; }
+  .grades b { grid-row: span 2; font-size: 28px; }
+  .grades h3 { margin-top: 0; font-size: 17px; }
+  .grades p { margin-top: 2px; font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .phone img, .sell img { transition: none; } }

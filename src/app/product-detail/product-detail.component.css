@@ -2,3 +2,4 @@
 background: #000000;
 width: 100%;
 }
+:host { display: block; margin-bottom: calc(var(--footer-gap) * -1); }

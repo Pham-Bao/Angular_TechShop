@@ -122,12 +122,14 @@
 @media (max-width: 768px) {
   .section { padding-top: 48px; }
   .main-title { font-size: 24px; margin-bottom: 16px; }
-  .product-container { gap: 14px; }
-  .product-container.two-up { grid-template-columns: 1fr; }
+  .product-container { gap: 14px; scroll-snap-type: x proximity; scroll-padding: 0 var(--gutter); }
+  .product-container > * { scroll-snap-align: start; }
+  /* Hai thẻ cũng vuốt ngang như các dải khác thay vì xếp dọc */
+  .product-container.two-up { display: flex; }
   .product-card,
   .product-black-card {
     flex-basis: min(300px, 80vw);
-    height: 440px;
+    height: 400px;
     padding: 24px;
   }
   .text-container h2 { font-size: 20px; }

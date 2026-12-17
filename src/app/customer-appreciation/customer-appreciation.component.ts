@@ -2,6 +2,7 @@ import { AfterViewChecked, Component, ElementRef, HostListener, ViewChild } from
 import { CUSTOMER_PHOTOS, CustomerPhoto, FEATURED_IDS, PHOTO_GROUPS, PhotoGroup } from './customer-photos';
 
 const STORAGE_KEY = 'miniphone_saved_photos';
+const BATCH = 24; // số ảnh mỗi lần hiện trên điện thoại
 
 @Component({
   selector: 'app-customer-appreciation',
@@ -25,6 +26,13 @@ export class CustomerAppreciationComponent implements AfterViewChecked {
   tab: PhotoGroup | 'all' | 'saved' = 'all';
   saved = this.loadSaved();
   photos: CustomerPhoto[] = CUSTOMER_PHOTOS;
+  // Mỗi đợt là một lưới riêng nên bấm "Xem thêm" không làm ảnh cũ đổi chỗ
+  batches: CustomerPhoto[][] = [];
+  shown = 1;
+
+  constructor() {
+    this.split();
+  }
 
   // Ảnh đang xem lớn; viewerList giữ nguyên danh sách lúc mở
   current: CustomerPhoto | null = null;
@@ -34,6 +42,7 @@ export class CustomerAppreciationComponent implements AfterViewChecked {
 
   selectTab(tab: PhotoGroup | 'all' | 'saved') {
     this.tab = tab;
+    this.shown = 1;
     this.refresh();
     // Đang ở giữa lưới ảnh thì đưa về đầu nhóm mới
     const navHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
@@ -114,6 +123,10 @@ export class CustomerAppreciationComponent implements AfterViewChecked {
     return PHOTO_GROUPS.find(g => g.key === photo.group)!.label;
   }
 
+  trackByIndex(index: number) {
+    return index;
+  }
+
   trackById(_: number, photo: CustomerPhoto) {
     return photo.id;
   }
@@ -129,6 +142,13 @@ export class CustomerAppreciationComponent implements AfterViewChecked {
     this.photos = CUSTOMER_PHOTOS.filter(
       p => this.tab === 'all' || (this.tab === 'saved' ? this.saved.has(p.id) : p.group === this.tab)
     );
+    this.split();
+  }
+
+  private split() {
+    const size = matchMedia('(max-width: 700px)').matches ? BATCH : CUSTOMER_PHOTOS.length;
+    this.batches = [];
+    for (let i = 0; i < this.photos.length; i += size) this.batches.push(this.photos.slice(i, i + size));
   }
 
   private loadSaved(): Set<string> {

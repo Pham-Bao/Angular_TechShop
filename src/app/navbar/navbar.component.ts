@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
 
@@ -8,6 +8,7 @@ import { Subscription, filter } from 'rxjs';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent implements OnInit, OnDestroy {
+  @ViewChild('tabs') tabs?: ElementRef<HTMLElement>;
   private routerSub?: Subscription;
   active = false;
   isSearchActive = false;
@@ -44,7 +45,19 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.routerSub?.unsubscribe();
   }
 
+  // Điện thoại: đưa mục đang chọn vào giữa hàng danh mục
+  private centerActiveTab() {
+    setTimeout(() => {
+      const row = this.tabs?.nativeElement;
+      const active = row?.querySelector<HTMLElement>('.active');
+      if (!row || !active) return;
+      const left = active.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+      row.scrollTo({ left: left - (row.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  }
+
   private syncActiveWithUrl(url: string) {
+    this.centerActiveTab();
     const path = url.split(/[?#]/)[0];
     // Giữ mục vừa bấm nếu nó dẫn đúng tới trang này
     const current = this.categories.find(c => c.title === this.activeCategory);

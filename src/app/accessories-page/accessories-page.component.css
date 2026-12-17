@@ -1,4 +1,4 @@
-:host { --warm: #b64a00; display: block; background: #fff; color: var(--text); font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; }
+:host { --warm: #b64a00; display: block; margin-bottom: calc(var(--footer-gap) * -1); background: #fff; color: var(--text); font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; }
 
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
@@ -122,7 +122,12 @@ h2 { font-size: clamp(27px, 3.4vw, 44px); line-height: 1.2; letter-spacing: -0.0
   .tile { padding: 16px; border-radius: 20px; }
   .feature { grid-row: auto; }
   .feature h3 { font-size: 21px; }
-  .reasons { grid-template-columns: 1fr; gap: 12px; }
+  .cats { gap: 4px; margin-top: 24px; }
+  .cats button { flex-basis: 96px; }
+  .reasons { display: flex; gap: 12px; margin: 24px -20px 0; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .reasons::-webkit-scrollbar { display: none; }
+  .reasons article { flex: 0 0 78%; padding: 22px 20px 24px; scroll-snap-align: start; }
+  .links button, .links a, .links span { padding: 9px 0; }
   .links { grid-template-columns: 1fr 1fr; gap: 28px; }
 }
 

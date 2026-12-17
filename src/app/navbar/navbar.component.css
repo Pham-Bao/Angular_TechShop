@@ -219,6 +219,14 @@
   .nav-action span {
     display: none;
   }
+  .nav-search { height: 42px; }
+  /* Vùng bấm đủ 44px mà icon không to ra */
+  .nav-action { margin: -10px; padding: 10px; }
+  .nav-actions { gap: 22px; }
+  .nav-langs { margin-left: 4px; }
+  /* Hàng danh mục chạy sát hai mép để thấy còn mục phía sau */
+  .nav-bottom { padding-left: 0; padding-right: 0; }
+  .nav-categories { gap: 4px; padding: 0 10px; }
   .nav-categories li a {
     font-size: 14px;
     padding: 8px 10px;

@@ -1,5 +1,5 @@
 .footer {
-  margin-top: 80px;
+  margin-top: var(--footer-gap);
   color: var(--text);
 }
 
@@ -20,6 +20,7 @@ a {
   grid-template-columns: 1.3fr 1fr 1fr 1.6fr;
   gap: 40px;
   padding: 56px var(--gutter) 64px;
+  border-top: 1px solid #2a2a2c;
   background: #000;
   color: #a1a1a6;
   font-size: 14px;
@@ -70,15 +71,20 @@ a {
 }
 
 @media (max-width: 640px) {
-  .footer { margin-top: 56px; }
-
   /* Các cột gập lại, bấm tiêu đề để mở */
   .footer-main {
     grid-template-columns: 1fr;
     gap: 0;
-    padding-top: 40px;
+    padding-top: 32px;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
   }
-  .footer-brand { margin-bottom: 20px; }
+  .footer-brand { margin-bottom: 16px; }
+  .socials { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; }
+  .socials li, .footer-col li { margin-bottom: 0; }
+  .socials a, .socials span { min-height: 44px; }
+  .footer-col li { padding: 2px 0; }
+  .footer-col li > a, .footer-col li > span { display: block; padding: 9px 0; }
+  .footer-col li > strong { line-height: 2.6; }
   .footer-col { border-top: 1px solid #333336; }
   .footer-col h3 { margin: 0; }
   .footer-col h3 button {

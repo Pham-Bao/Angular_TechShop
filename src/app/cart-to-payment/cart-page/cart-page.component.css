@@ -62,3 +62,9 @@
     padding-left: 32px;
   }
 }
+
+@media (max-width: 768px) {
+  .checkbox { width: 24px; height: 24px; }
+  .quantity button { width: 42px; height: 42px; }
+  .remove { padding: 11px 0 11px 20px; font-size: 15px; }
+}
